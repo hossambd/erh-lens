@@ -1,0 +1,562 @@
+{
+  "id": "sheath2015",
+  "label": "Sheath 2015",
+  "short": "Sheath et al. 2015",
+  "title": "Parasites of non-native freshwater fishes introduced into England and Wales suggest enemy release and parasite acquisition",
+  "authors": [
+    "Danny J. Sheath",
+    "Chris F. Williams",
+    "Amy J. Reading",
+    "J. Robert Britton"
+  ],
+  "year": 2015,
+  "journal": "Biological Invasions",
+  "volume": "17",
+  "pages": "2235–2246",
+  "doi": "10.1007/s10530-015-0857-8",
+  "license": "CC BY 4.0",
+  "openCopy": {
+    "kind": "pdf",
+    "pdf": "papers/sheath2015.pdf",
+    "pagePrefix": "sheath2015",
+    "pageCount": 12,
+    "printedPageOffset": 2234,
+    "printedPageStyle": "journal",
+    "repository": "https://eprints.bournemouth.ac.uk/22885/"
+  },
+  "system": {
+    "hosts": "7 non-native fishes",
+    "hostsLong": "Silurus glanis, Lepomis gibbosus, Pseudorasbora parva, Leucaspius delineatus, Ameiurus melas, Rhodeus amarus, Pimephales promelas",
+    "parasites": "All metazoan and protozoan parasites found in health-check post-mortems",
+    "region": "England and Wales",
+    "design": "Literature review of the native range vs. parasite surveys in the introduced range"
+  },
+  "headline": "Seven non-native fishes lost 91.5% of their native-range parasites, then picked up local ones until their totals matched.",
+  "verdict": {
+    "authors": "partial",
+    "authorsText": "“aspects of enemy release”, a partial explanation of establishment",
+    "expert": {
+      "inSheet": true,
+      "code": "HAI",
+      "verdict": "Supported"
+    }
+  },
+  "profile": {
+    "claim": {
+      "code": [
+        "causal"
+      ],
+      "text": "A causal claim that parasite loss enhances the ability to establish and invade.",
+      "items": [
+        "sheath2015.h.erh"
+      ]
+    },
+    "enemySet": {
+      "code": [
+        "native-range",
+        "all"
+      ],
+      "text": "Two enemy sets, the co-evolved native-range fauna and all parasites including acquired ones.",
+      "items": [
+        "sheath2015.e.retained",
+        "sheath2015.e.total"
+      ]
+    },
+    "release": {
+      "code": [
+        "richness"
+      ],
+      "text": "Release = fewer parasite species (presence only; no prevalence or abundance recorded).",
+      "items": [
+        "sheath2015.o.presence"
+      ]
+    },
+    "comparison": {
+      "code": [
+        "HA",
+        "AN"
+      ],
+      "text": "Home vs away range, and non-native vs sympatric native fishes.",
+      "items": [
+        "sheath2015.h.objectives",
+        "sheath2015.o.sympatric"
+      ]
+    },
+    "metric": {
+      "code": [
+        "species-per-population"
+      ],
+      "text": "Parasite species and genera per population.",
+      "items": [
+        "sheath2015.o.presence"
+      ]
+    },
+    "baseline": {
+      "code": [
+        "literature"
+      ],
+      "text": "Native range reconstructed from published parasite lists.",
+      "items": [
+        "sheath2015.o.baseline"
+      ]
+    },
+    "standardization": {
+      "code": [
+        "study-effort"
+      ],
+      "text": "Counts divided by the number of studies or populations.",
+      "items": [
+        "sheath2015.o.effort"
+      ]
+    },
+    "covariates": {
+      "code": [
+        "none"
+      ],
+      "text": "None beyond study effort.",
+      "items": [
+        "sheath2015.o.effort"
+      ]
+    },
+    "level": {
+      "code": [
+        "population"
+      ],
+      "text": "Population level only.",
+      "items": [
+        "sheath2015.o.presence"
+      ]
+    },
+    "taxon": {
+      "code": [
+        "fish"
+      ],
+      "text": "Fishes (7 species from Asia, North America and continental Europe).",
+      "items": [
+        "sheath2015.c.hosts"
+      ]
+    },
+    "region": {
+      "code": [
+        "great-britain"
+      ],
+      "text": "England and Wales.",
+      "items": [
+        "sheath2015.c.islands"
+      ]
+    },
+    "introduction": {
+      "code": [
+        "intercontinental",
+        "continental"
+      ],
+      "text": "Introductions from three continents into Great Britain; movement now tightly regulated.",
+      "items": [
+        "sheath2015.c.restricted"
+      ]
+    },
+    "lifecycle": {
+      "code": [
+        "mixed"
+      ],
+      "text": "Mixed; the parasites that survived introduction were mostly direct-cycle monogeneans.",
+      "items": [
+        "sheath2015.c.monogenea"
+      ]
+    },
+    "habitat": {
+      "code": [
+        "lentic"
+      ],
+      "text": "Lowland lentic waters below 200 m.",
+      "items": [
+        "sheath2015.c.sites"
+      ]
+    }
+  },
+  "results": [
+    {
+      "id": "sheath2015.r.native",
+      "comparison": "HA",
+      "measure": "richness",
+      "enemySet": "native-range",
+      "direction": "lower",
+      "text": "Only 16 of 188 native-range parasite species (8.5%) were recorded in England and Wales.",
+      "evidence": [
+        "sheath2015.e.retained"
+      ],
+      "derivedNumbers": {
+        "16": "sum of retained native-range species over the 7 hosts, Table 1",
+        "188": "sum of native-range species over the 7 hosts, Table 1"
+      }
+    },
+    {
+      "id": "sheath2015.r.total",
+      "comparison": "HA",
+      "measure": "richness",
+      "enemySet": "all",
+      "direction": "equal",
+      "text": "Counting acquired local parasites, mean parasite numbers per population did not differ between ranges.",
+      "evidence": [
+        "sheath2015.e.total"
+      ]
+    },
+    {
+      "id": "sheath2015.r.specialist",
+      "comparison": "HA",
+      "measure": "richness",
+      "enemySet": "specialist",
+      "direction": "equal",
+      "text": "Specialist parasites per population did not differ between ranges.",
+      "evidence": [
+        "sheath2015.e.categories"
+      ]
+    },
+    {
+      "id": "sheath2015.r.sympatric",
+      "comparison": "AN",
+      "measure": "richness",
+      "enemySet": "all",
+      "direction": "equal",
+      "text": "Non-native fishes carried as many parasite species per population as sympatric native fishes.",
+      "evidence": [
+        "sheath2015.e.sympatric"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "sheath2015.h.erh",
+      "facet": "H",
+      "aspect": "definition",
+      "label": "ERH as the paper states it",
+      "summary": "A causal claim that losing parasites helps a non-native species establish and invade.",
+      "quote": "The ‘Enemy Release Hypothesis’ predicts that the parasite loss experienced by non-native species will enhance their ability to establish and invade",
+      "anchor": {
+        "section": "Introduction",
+        "pdfPage": 2
+      }
+    },
+    {
+      "id": "sheath2015.h.objectives",
+      "facet": "H",
+      "aspect": "question",
+      "label": "Research question",
+      "summary": "Compare parasite faunas between the native and introduced ranges, and against native fishes in the same waters.",
+      "quote": "compare the diversity and characteristics (internal/external attachment; specialist/generalist) of the parasite fauna of non-native fishes between freshwaters in the introduced range and their native ranges",
+      "anchor": {
+        "section": "Introduction",
+        "pdfPage": 2
+      }
+    },
+    {
+      "id": "sheath2015.o.baseline",
+      "facet": "O",
+      "aspect": "baseline",
+      "label": "Native-range baseline",
+      "summary": "The native-range parasite fauna is reconstructed from the literature, not sampled.",
+      "quote": "data on the parasite fauna of the non-native fishes in their native ranges, and supplementary data for the fishes in the introduced range, were collated from literature using searches completed in Web of Science, and supplemented by Google Scholar",
+      "anchor": {
+        "section": "Methods · Data collection",
+        "pdfPage": 4
+      }
+    },
+    {
+      "id": "sheath2015.o.survey",
+      "facet": "O",
+      "aspect": "sampling",
+      "label": "Introduced-range sampling",
+      "summary": "Introduced-range parasites come from Environment Agency health-check surveys made from 2005 to 2013.",
+      "quote": "freshwaters in the introduced range were collated from parasite surveys completed by the Environment Agency between 2005 and 2013 as part of their routine monitoring of wild fish populations",
+      "anchor": {
+        "section": "Methods · Data collection",
+        "pdfPage": 4
+      }
+    },
+    {
+      "id": "sheath2015.o.presence",
+      "facet": "O",
+      "aspect": "metric",
+      "label": "What is measured",
+      "summary": "Parasite species and genera per population, recorded as present or absent. Prevalence and abundance were not recorded.",
+      "quote": "Note that the data recorded in these surveys was the presence of the parasites, but not their prevalence (proportion of fish per species infected with that parasite) or parasite abundance",
+      "anchor": {
+        "section": "Methods · Data collection",
+        "pdfPage": 4
+      }
+    },
+    {
+      "id": "sheath2015.o.effort",
+      "facet": "O",
+      "aspect": "standardization",
+      "label": "Correcting for study effort",
+      "summary": "Counts are divided by the number of studies or populations behind them.",
+      "quote": "the data were corrected by dividing the number of parasite species (and genera) in each range by the number of studies or populations used to collate these data",
+      "anchor": {
+        "section": "Methods · Data analyses",
+        "pdfPage": 4
+      }
+    },
+    {
+      "id": "sheath2015.o.test",
+      "facet": "O",
+      "aspect": "test",
+      "label": "Statistical test",
+      "summary": "Linear regression of introduced-range counts on native-range counts; equality means a slope of 1.",
+      "quote": "The null hypothesis was rejected when b was significantly different to 1.0 and vice versa, based on its 95 % confidence limits",
+      "anchor": {
+        "section": "Methods · Data analyses",
+        "pdfPage": 4,
+        "figure": "Fig. 1"
+      }
+    },
+    {
+      "id": "sheath2015.o.sympatric",
+      "facet": "O",
+      "aspect": "comparison",
+      "label": "Second comparison, with native fishes",
+      "summary": "The same test compares non-native fishes with native fishes living in the same waters.",
+      "quote": "The numbers of parasite species in the non-native fish and their sympatric native fish species within the invaded fish communities of the introduced range were tested using the same methodology as described.",
+      "anchor": {
+        "section": "Methods · Data analyses",
+        "pdfPage": 5,
+        "table": "Table 3"
+      }
+    },
+    {
+      "id": "sheath2015.c.hosts",
+      "facet": "C",
+      "aspect": "system",
+      "label": "Host species",
+      "summary": "Seven non-native fishes, chosen because they are not used in aquaculture and so unlikely to have been treated against parasites.",
+      "quote": "European catfish Silurus glanis, pumpkinseed Lepomis gibbosus, topmouth gudgeon Pseudorasbora parva, sunbleak Leucaspius delineatus, black bullhead Ameiurus melas, bitterling Rhodeus amarus and fathead minnow Pimephlaes promelas",
+      "anchor": {
+        "section": "Methods · Non-native fish species",
+        "pdfPage": 2
+      },
+      "note": "“Pimephlaes” is a typo in the original for Pimephales."
+    },
+    {
+      "id": "sheath2015.c.islands",
+      "facet": "C",
+      "aspect": "setting",
+      "label": "Why freshwater",
+      "summary": "Drainage basins act like islands, so parasites cannot simply follow their hosts in.",
+      "quote": "drainage basins tend to act as biogeographic islands and thus present obstacles to natural fish migration (and so barriers to their parasites also) between basins",
+      "anchor": {
+        "section": "Introduction",
+        "pdfPage": 2
+      }
+    },
+    {
+      "id": "sheath2015.c.restricted",
+      "facet": "C",
+      "aspect": "introduction",
+      "label": "Introduction regime",
+      "summary": "These fishes are confined by movement regulations; two of the populations were later eradicated.",
+      "quote": "their distributions in England and Wales are very restricted due to fish movement legislation and regulations",
+      "anchor": {
+        "section": "Methods · Non-native fish species",
+        "pdfPage": 3
+      }
+    },
+    {
+      "id": "sheath2015.c.sites",
+      "facet": "C",
+      "aspect": "habitat",
+      "label": "Waters sampled",
+      "summary": "Almost all populations live in lowland still waters.",
+      "quote": "the waters were all lentic sites located in lowland areas below 200 m altitude",
+      "anchor": {
+        "section": "Methods · Data collection",
+        "pdfPage": 4
+      }
+    },
+    {
+      "id": "sheath2015.c.monogenea",
+      "facet": "C",
+      "aspect": "parasites",
+      "label": "Which parasites travelled",
+      "summary": "Parasites that survived the introduction were mostly monogeneans, which have direct life cycles.",
+      "quote": "Of those that had been introduced with the fish, the majority most were members of the Monogenea class of parasites.",
+      "anchor": {
+        "section": "Discussion",
+        "pdfPage": 6
+      }
+    },
+    {
+      "id": "sheath2015.c.power",
+      "facet": "C",
+      "aspect": "limitation",
+      "label": "Stated limitation",
+      "summary": "Few introduced populations exist, so the tests have low power.",
+      "quote": "Some caution in these conclusions is warranted due to the relatively low numbers of populations that could be studied in England and Wales that limited the power of statistical tests.",
+      "anchor": {
+        "section": "Discussion",
+        "pdfPage": 8
+      }
+    },
+    {
+      "id": "sheath2015.e.retained",
+      "facet": "E",
+      "aspect": "result",
+      "label": "Native-range parasites retained",
+      "summary": "Of 188 native-range parasite species across the seven fishes, 16 (8.5%) were found in England and Wales.",
+      "quote": "only 8.5 % of the native parasite species recorded in both ranges (Table 1)",
+      "anchor": {
+        "section": "Results",
+        "pdfPage": 5,
+        "table": "Table 1",
+        "figure": "Fig. 1a"
+      },
+      "stance": "supports"
+    },
+    {
+      "id": "sheath2015.e.total",
+      "facet": "E",
+      "aspect": "result",
+      "label": "No difference once all parasites count",
+      "summary": "Once locally acquired parasites are counted, parasite numbers per population match the native range.",
+      "quote": "In our study, the acquired parasites resulted in similar mean parasite numbers per population in England and Wales as the native range of the fishes.",
+      "anchor": {
+        "section": "Discussion",
+        "pdfPage": 8,
+        "table": "Table 2",
+        "figure": "Fig. 1b"
+      },
+      "stance": "contradicts"
+    },
+    {
+      "id": "sheath2015.e.categories",
+      "facet": "E",
+      "aspect": "result",
+      "label": "No difference in specialists",
+      "summary": "Neither specialist nor generalist parasite counts per population differ between ranges.",
+      "quote": "There were no significant differences in the mean number of internal, external, specialist or generalist parasites per population between the ranges",
+      "anchor": {
+        "section": "Results",
+        "pdfPage": 5
+      },
+      "stance": "contradicts"
+    },
+    {
+      "id": "sheath2015.e.sympatric",
+      "facet": "E",
+      "aspect": "result",
+      "label": "No difference from native fishes",
+      "summary": "Non-native fishes carry as many parasite species per population as the native fishes around them.",
+      "quote": "These mean number of parasite species per population were also not significantly different to those in the sympatric fishes present in the invaded communities of England and Wales.",
+      "anchor": {
+        "section": "Discussion",
+        "pdfPage": 8,
+        "table": "Table 3",
+        "figure": "Fig. 2"
+      },
+      "stance": "contradicts"
+    },
+    {
+      "id": "sheath2015.e.acquired",
+      "facet": "E",
+      "aspect": "result",
+      "label": "Where the new parasites came from",
+      "summary": "Parasites shared with native fishes were all local generalists acquired after introduction; no spill-over was found.",
+      "quote": "these were all generalist parasites native to England and Wales that had been acquired by the non-native fish",
+      "anchor": {
+        "section": "Discussion",
+        "pdfPage": 6
+      },
+      "stance": "neutral",
+      "stanceNote": "Explains where the extra parasites came from; it is not a test of release."
+    },
+    {
+      "id": "sheath2015.e.conclusion",
+      "facet": "E",
+      "aspect": "verdict",
+      "label": "Authors' verdict",
+      "summary": "Release from the co-evolved fauna is real; it is only a partial explanation of establishment.",
+      "quote": "they had undergone aspects of enemy release as only 8.5 % of their native parasite fauna remained",
+      "anchor": {
+        "section": "Discussion",
+        "pdfPage": 6
+      }
+    },
+    {
+      "id": "sheath2015.e.partial",
+      "facet": "E",
+      "aspect": "verdict",
+      "label": "Closing claim",
+      "summary": "Enemy release is offered as a partial explanation for establishment success.",
+      "quote": "enemy release could provide some partial explanations for the survival and establishment success of some non-native fishes in England and Wales",
+      "anchor": {
+        "section": "Discussion",
+        "pdfPage": 9
+      }
+    }
+  ],
+  "evidenceData": {
+    "kind": "host-species",
+    "caption": "Parasite species per host fish, from Tables 1 and 2. These are raw counts, and the paper corrects for study effort before testing.",
+    "source": [
+      "sheath2015.e.retained",
+      "sheath2015.e.total"
+    ],
+    "rows": [
+      {
+        "host": "Silurus glanis",
+        "nativeRange": 54,
+        "retained": 6,
+        "allIntroduced": 7,
+        "studiesNative": 20,
+        "studiesIntroduced": 6
+      },
+      {
+        "host": "Rhodeus amarus",
+        "nativeRange": 42,
+        "retained": 4,
+        "allIntroduced": 11,
+        "studiesNative": 16,
+        "studiesIntroduced": 4
+      },
+      {
+        "host": "Lepomis gibbosus",
+        "nativeRange": 34,
+        "retained": 3,
+        "allIntroduced": 7,
+        "studiesNative": 10,
+        "studiesIntroduced": 1
+      },
+      {
+        "host": "Pimephales promelas",
+        "nativeRange": 19,
+        "retained": 1,
+        "allIntroduced": 1,
+        "studiesNative": 13,
+        "studiesIntroduced": 1
+      },
+      {
+        "host": "Ameiurus melas",
+        "nativeRange": 15,
+        "retained": 0,
+        "allIntroduced": 2,
+        "studiesNative": 25,
+        "studiesIntroduced": 1
+      },
+      {
+        "host": "Pseudorasbora parva",
+        "nativeRange": 13,
+        "retained": 0,
+        "allIntroduced": 2,
+        "studiesNative": 10,
+        "studiesIntroduced": 4
+      },
+      {
+        "host": "Leucaspius delineatus",
+        "nativeRange": 11,
+        "retained": 2,
+        "allIntroduced": 6,
+        "studiesNative": 12,
+        "studiesIntroduced": 1
+      }
+    ]
+  }
+}

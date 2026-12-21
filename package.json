@@ -1,0 +1,32 @@
+{
+  "name": "erh-lens",
+  "private": true,
+  "version": "1.0.0",
+  "description": "One hypothesis, three freshwater studies: an interactive H-O-C-E comparison of the enemy release hypothesis.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run",
+    "verify": "python pipeline/anchor_quotes.py --check",
+    "screenshots": "node scripts/screenshots.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/inter": "^5.3.2"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tsconfig/svelte": "^5.0.9",
+    "ajv": "^8.20.0",
+    "playwright-core": "^1.66.0",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.8.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

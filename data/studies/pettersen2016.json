@@ -1,0 +1,783 @@
+{
+  "id": "pettersen2016",
+  "label": "Pettersen 2016",
+  "short": "Pettersen et al. 2016",
+  "title": "Gyrodactylus spp. diversity in native and introduced minnow (Phoxinus phoxinus) populations: no support for “the enemy release” hypothesis",
+  "authors": [
+    "Ruben A. Pettersen",
+    "Kjartan Østbye",
+    "Johannes Holmen",
+    "Leif Asbjørn Vøllestad",
+    "Tor Atle Mo"
+  ],
+  "year": 2016,
+  "journal": "Parasites & Vectors",
+  "volume": "9",
+  "pages": "51",
+  "doi": "10.1186/s13071-016-1306-y",
+  "license": "CC BY 4.0",
+  "openCopy": {
+    "kind": "fulltext",
+    "fulltext": "pettersen2016",
+    "pmcid": "PMC4730603",
+    "html": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4730603/",
+    "repository": "https://europepmc.org/article/PMC/PMC4730603"
+  },
+  "system": {
+    "hosts": "Minnow, 14 native + 29 introduced populations",
+    "hostsLong": "1278 Phoxinus phoxinus from 43 Norwegian populations, sampled from 1997 to 2003",
+    "parasites": "Gyrodactylus spp. (monogenean ectoparasites) on the caudal fin",
+    "region": "Norway",
+    "design": "Own sampling of native and translocated populations of one species"
+  },
+  "headline": "Native and translocated minnows share the same four Gyrodactylus species, but introduced fish carry about half as many worms.",
+  "verdict": {
+    "authors": "not-supported",
+    "authorsText": "“no support to the enemy release hypothesis”",
+    "expert": {
+      "inSheet": true,
+      "code": "HAI",
+      "verdict": "Undecided"
+    }
+  },
+  "profile": {
+    "claim": {
+      "code": [
+        "loss"
+      ],
+      "text": "A process claim that parasite species are lost when a host is introduced.",
+      "items": [
+        "pettersen2016.h.abstract"
+      ]
+    },
+    "enemySet": {
+      "code": [
+        "gyrodactylus"
+      ],
+      "text": "One genus of host-specific monogeneans, Gyrodactylus.",
+      "items": [
+        "pettersen2016.c.hostspecific"
+      ]
+    },
+    "release": {
+      "code": [
+        "richness"
+      ],
+      "text": "Release = fewer parasite species; the authors set abundance aside as outside the hypothesis.",
+      "items": [
+        "pettersen2016.h.imprecise"
+      ]
+    },
+    "comparison": {
+      "code": [
+        "HA"
+      ],
+      "text": "Native vs introduced populations of the same species, within one country.",
+      "items": [
+        "pettersen2016.h.aim"
+      ]
+    },
+    "metric": {
+      "code": [
+        "composition",
+        "prevalence",
+        "abundance"
+      ],
+      "text": "Species composition, prevalence, and mean abundance per host.",
+      "items": [
+        "pettersen2016.o.prevalence",
+        "pettersen2016.o.glm"
+      ]
+    },
+    "baseline": {
+      "code": [
+        "own-sampling"
+      ],
+      "text": "Native populations sampled by the authors.",
+      "items": [
+        "pettersen2016.o.sampling"
+      ]
+    },
+    "standardization": {
+      "code": [
+        "rarefaction"
+      ],
+      "text": "Sample-based rarefaction (EstimateS).",
+      "items": [
+        "pettersen2016.o.rarefaction"
+      ]
+    },
+    "covariates": {
+      "code": [
+        "heterozygosity"
+      ],
+      "text": "Host heterozygosity from 11 microsatellites.",
+      "items": [
+        "pettersen2016.o.heterozygosity"
+      ]
+    },
+    "level": {
+      "code": [
+        "population",
+        "individual"
+      ],
+      "text": "Population and individual host level.",
+      "items": [
+        "pettersen2016.o.glm"
+      ]
+    },
+    "taxon": {
+      "code": [
+        "fish"
+      ],
+      "text": "One fish species.",
+      "items": [
+        "pettersen2016.o.sampling"
+      ]
+    },
+    "region": {
+      "code": [
+        "norway"
+      ],
+      "text": "Norway.",
+      "items": [
+        "pettersen2016.o.sampling"
+      ]
+    },
+    "introduction": {
+      "code": [
+        "within-country"
+      ],
+      "text": "Translocation of a native species within Norway, by live bait, stocking and new waterways.",
+      "items": [
+        "pettersen2016.c.translocation"
+      ]
+    },
+    "lifecycle": {
+      "code": [
+        "direct"
+      ],
+      "text": "Direct life cycle (monogeneans).",
+      "items": [
+        "pettersen2016.c.hostspecific"
+      ]
+    },
+    "habitat": {
+      "code": [
+        "lakes-rivers"
+      ],
+      "text": "Rivers and lakes; introduced populations in colder mountain lakes.",
+      "items": [
+        "pettersen2016.c.altitude"
+      ]
+    }
+  },
+  "results": [
+    {
+      "id": "pettersen2016.r.richness",
+      "comparison": "HA",
+      "measure": "richness",
+      "enemySet": "specialist",
+      "direction": "equal",
+      "text": "Four Gyrodactylus species in both groups; rarefied richness did not differ.",
+      "evidence": [
+        "pettersen2016.e.species",
+        "pettersen2016.e.richness"
+      ]
+    },
+    {
+      "id": "pettersen2016.r.prevalence",
+      "comparison": "HA",
+      "measure": "prevalence",
+      "enemySet": "specialist",
+      "direction": "equal",
+      "text": "Probability of infection did not differ.",
+      "evidence": [
+        "pettersen2016.e.prevalence"
+      ]
+    },
+    {
+      "id": "pettersen2016.r.abundance",
+      "comparison": "HA",
+      "measure": "abundance",
+      "enemySet": "specialist",
+      "direction": "lower",
+      "text": "Mean abundance 0.35 worms per host in introduced vs 0.64 in native populations.",
+      "evidence": [
+        "pettersen2016.e.abundance"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "pettersen2016.h.abstract",
+      "facet": "H",
+      "aspect": "definition",
+      "label": "ERH as defined in the abstract",
+      "summary": "A narrow, comparative reading, in which parasite species are lost when a host is moved.",
+      "quote": "The enemy release hypothesis states that parasite species will be lost from host populations when the host is introduced into new environments.",
+      "anchor": {
+        "section": "Abstract · Background"
+      }
+    },
+    {
+      "id": "pettersen2016.h.background",
+      "facet": "H",
+      "aspect": "definition",
+      "label": "ERH as defined in the introduction",
+      "summary": "Here the hypothesis becomes causal. Losing enemies frees energy for growth and reproduction.",
+      "quote": "The “enemy release hypothesis” (ERH) states that introduced species lose some of their natural enemies such as pathogens and parasites in the new environment [26, 27]. This will provide a fitness advantage as less energy is used to respond to the parasites and more can be allocated to growth and reproduction.",
+      "anchor": {
+        "section": "Background"
+      }
+    },
+    {
+      "id": "pettersen2016.h.discussion",
+      "facet": "H",
+      "aspect": "definition",
+      "label": "ERH as defined in the discussion",
+      "summary": "A third wording compares introduced with native species, though the study compares populations of one species.",
+      "quote": "The “enemy release hypothesis” suggests that introduced species should harbour fewer parasite species than native species.",
+      "anchor": {
+        "section": "Discussion"
+      },
+      "note": "The paper uses three different wordings of the hypothesis."
+    },
+    {
+      "id": "pettersen2016.h.imprecise",
+      "facet": "H",
+      "aspect": "critique",
+      "label": "The authors' critique of ERH",
+      "summary": "The authors argue the hypothesis is imprecise because it ignores how many parasites each host carries.",
+      "quote": "the enemy-release-hypothesis may be imprecise as it usually only considers presence or absence of parasite species. The parasite species-specific abundance of hosts is not taken into account.",
+      "anchor": {
+        "section": "Discussion"
+      }
+    },
+    {
+      "id": "pettersen2016.h.aim",
+      "facet": "H",
+      "aspect": "question",
+      "label": "Research question",
+      "summary": "Test ERH with native and introduced minnow populations in Norway.",
+      "quote": "The main aim of this study was to test the enemy release hypothesis using a dataset on native and introduced minnow populations in Norway.",
+      "anchor": {
+        "section": "Background"
+      }
+    },
+    {
+      "id": "pettersen2016.o.sampling",
+      "facet": "O",
+      "aspect": "sampling",
+      "label": "Sampling design",
+      "summary": "1278 minnows from 43 populations, 14 native and 29 introduced, sampled by the authors from 1997 to 2003.",
+      "quote": "A total of 1278 minnow were randomly sampled from 43 populations (14 native; 29 introduced) during the years of 1997–2003",
+      "anchor": {
+        "section": "Methods · Study area and sampling",
+        "table": "Table 1",
+        "figure": "Fig. 1"
+      },
+      "note": "The captions of Fig. 1 and Table 1 say 11 native populations; the text and the rows of Table 1 list 14."
+    },
+    {
+      "id": "pettersen2016.o.baseline",
+      "facet": "O",
+      "aspect": "baseline",
+      "label": "How “introduced” is decided",
+      "summary": "A population counts as introduced if it lies above the natural range and has no earlier records.",
+      "quote": "The introduced populations were identified based on their elevation above sea level (i.e. being situated outside the main natural distribution area of the minnow in Norway) as well as not having prior records of minnow occurrence",
+      "anchor": {
+        "section": "Methods · Study area and sampling"
+      }
+    },
+    {
+      "id": "pettersen2016.o.prevalence",
+      "facet": "O",
+      "aspect": "test",
+      "label": "Test of infection probability",
+      "summary": "Logistic regression of infected vs uninfected, native vs introduced, with heterozygosity as covariate.",
+      "quote": "To test if the probability of being infected with Gyrodactylus spp. differed between native and introduced minnow populations, we used a nominal logistic regression",
+      "anchor": {
+        "section": "Methods · Statistical analyses"
+      }
+    },
+    {
+      "id": "pettersen2016.o.rarefaction",
+      "facet": "O",
+      "aspect": "standardization",
+      "label": "Correcting richness for sample size",
+      "summary": "Species accumulation curves compare richness at equal sampling effort.",
+      "quote": "Gyrodactylus species accumulation curves were calculated for each of the native and introduced minnow groups using EstimateS 8.2.0",
+      "anchor": {
+        "section": "Methods · Statistical analyses"
+      }
+    },
+    {
+      "id": "pettersen2016.o.glm",
+      "facet": "O",
+      "aspect": "metric",
+      "label": "Parasite load per host",
+      "summary": "A Poisson GLM on the number of worms per fish measures load, not only presence.",
+      "quote": "We used a generalized linear model with the number of Gyrodactylus specimens as a response variable (using a Poisson error distribution and a log-link, using a maximum likelihood estimation method)",
+      "anchor": {
+        "section": "Methods · Statistical analyses",
+        "table": "Table 4"
+      }
+    },
+    {
+      "id": "pettersen2016.o.heterozygosity",
+      "facet": "O",
+      "aspect": "covariates",
+      "label": "Host genetics as covariate",
+      "summary": "Each fish's heterozygosity, from 11 microsatellites, enters the models.",
+      "quote": "We used estimated hetereozygosity as a covariate in the statistical analyses",
+      "anchor": {
+        "section": "Methods · Genetic diversity in the minnow hosts"
+      },
+      "note": "“hetereozygosity” is spelled this way in the original."
+    },
+    {
+      "id": "pettersen2016.c.translocation",
+      "facet": "C",
+      "aspect": "introduction",
+      "label": "How minnows were moved",
+      "summary": "A native species spread within Norway by people, through live bait, stocking and new waterways.",
+      "quote": "During the last decades, new minnow populations have been established due to human activities such as fishing with live bait, stocking (intentional and non-intentional), and reorganization of waterways",
+      "anchor": {
+        "section": "Background"
+      }
+    },
+    {
+      "id": "pettersen2016.c.altitude",
+      "facet": "C",
+      "aspect": "habitat",
+      "label": "Where introduced populations live",
+      "summary": "Introduced populations sit in mountain lakes, above the upper marine limit.",
+      "quote": "The introduced minnow populations were mainly located in mountainous regions in southern Norway, and all above the upper marine limit",
+      "anchor": {
+        "section": "Methods · Study area and sampling",
+        "figure": "Fig. 1"
+      }
+    },
+    {
+      "id": "pettersen2016.c.temperature",
+      "facet": "C",
+      "aspect": "setting",
+      "label": "Different thermal regimes",
+      "summary": "Native and introduced lakes differ in altitude and so in temperature, which matters for Gyrodactylus.",
+      "quote": "The water temperature regimes may differ between native minnow populations located at lower altitudes below the upper marine limit compared with introduced minnow usually found in high mountain lakes.",
+      "anchor": {
+        "section": "Methods · Study area and sampling"
+      }
+    },
+    {
+      "id": "pettersen2016.c.hostspecific",
+      "facet": "C",
+      "aspect": "parasites",
+      "label": "Which parasites",
+      "summary": "Gyrodactylus species are host specific, so local fishes are an unlikely source of new ones.",
+      "quote": "most Gyrodactylus species seem to be host specific",
+      "anchor": {
+        "section": "Discussion"
+      }
+    },
+    {
+      "id": "pettersen2016.c.sources",
+      "facet": "C",
+      "aspect": "limitation",
+      "label": "Stated limitation",
+      "summary": "The source populations of the introductions are unknown.",
+      "quote": "the original sources of the introduced minnow populations are unknown, precluding a direct comparison between introduced and source populations.",
+      "anchor": {
+        "section": "Methods · Study area and sampling"
+      }
+    },
+    {
+      "id": "pettersen2016.c.bottleneck",
+      "facet": "C",
+      "aspect": "genetics",
+      "label": "No founder bottleneck",
+      "summary": "Introduced populations kept their genetic diversity, suggesting large or repeated introductions.",
+      "quote": "None of the populations showed a significant signal of a bottleneck event",
+      "anchor": {
+        "section": "Results · Genetic variation and demographic tests in minnow populations",
+        "table": "Table 3"
+      }
+    },
+    {
+      "id": "pettersen2016.e.species",
+      "facet": "E",
+      "aspect": "result",
+      "label": "Parasite species found",
+      "summary": "515 worms identified, belonging to four Gyrodactylus species.",
+      "quote": "A total of 515 Gyrodactylus specimens were examined and identified. Four species were found: G. magnificus, G. phoxini, G. macronychus, and G. aphyae (Table 2).",
+      "anchor": {
+        "section": "Results",
+        "table": "Table 2"
+      },
+      "stance": "neutral",
+      "stanceNote": "Describes the parasite community; the test is the comparison that follows."
+    },
+    {
+      "id": "pettersen2016.e.richness",
+      "facet": "E",
+      "aspect": "result",
+      "label": "No difference in richness",
+      "summary": "Rarefied Gyrodactylus richness is the same in native and introduced populations.",
+      "quote": "The number of Gyrodactylus species did not differ on minnows classified as belonging to either native or introduced populations",
+      "anchor": {
+        "section": "Results · Gyrodactylus species diversity and prevalence"
+      },
+      "stance": "contradicts"
+    },
+    {
+      "id": "pettersen2016.e.prevalence",
+      "facet": "E",
+      "aspect": "result",
+      "label": "No difference in prevalence",
+      "summary": "Fish in both groups are equally likely to be infected.",
+      "quote": "The prevalence did not differ between native and introduced minnows",
+      "anchor": {
+        "section": "Results · Gyrodactylus species diversity and prevalence",
+        "table": "Table 1"
+      },
+      "stance": "contradicts"
+    },
+    {
+      "id": "pettersen2016.e.abundance",
+      "facet": "E",
+      "aspect": "result",
+      "label": "Fewer worms per fish when introduced",
+      "summary": "Introduced fish carry about half as many worms per host: 0.35 vs 0.64.",
+      "quote": "the mean number of Gyrodactylus individuals (all species) per host differed significantly between the native (0.64 ± 1.34, mean ± SD) and introduced (0.35 ± 1.58) minnow groups",
+      "anchor": {
+        "section": "Results · Gyrodactylus species diversity and prevalence",
+        "table": "Table 4"
+      },
+      "stance": "supports",
+      "stanceNote": "Fewer worms per fish is reduced enemy pressure. The authors report it but do not count it as release."
+    },
+    {
+      "id": "pettersen2016.e.conclusion",
+      "facet": "E",
+      "aspect": "verdict",
+      "label": "Authors' verdict",
+      "summary": "No support, because the species community is the same; the lower load is reported but not counted as release.",
+      "quote": "native and introduced minnow populations did not differ in their species community of Gyrodactylus spp., which lends no support to the enemy release hypothesis. However, the average number of parasites per host was higher in the native than in the introduced minnow.",
+      "anchor": {
+        "section": "Conclusions"
+      }
+    }
+  ],
+  "evidenceData": {
+    "kind": "populations",
+    "caption": "Share of fish infected with Gyrodactylus in each population, computed here from Table 1 (infected ÷ sampled).",
+    "source": [
+      "pettersen2016.e.prevalence",
+      "pettersen2016.o.sampling"
+    ],
+    "rows": [
+      {
+        "pop": "Sørkedalselva",
+        "group": "native",
+        "n": 55,
+        "infected": 17,
+        "worms": 41
+      },
+      {
+        "pop": "Fallselva",
+        "group": "native",
+        "n": 41,
+        "infected": 9,
+        "worms": 14
+      },
+      {
+        "pop": "Hunnselva",
+        "group": "native",
+        "n": 45,
+        "infected": 11,
+        "worms": 19
+      },
+      {
+        "pop": "Elverum",
+        "group": "native",
+        "n": 18,
+        "infected": 13,
+        "worms": 27
+      },
+      {
+        "pop": "Julussa",
+        "group": "native",
+        "n": 10,
+        "infected": 10,
+        "worms": 28
+      },
+      {
+        "pop": "Søre Osa",
+        "group": "native",
+        "n": 20,
+        "infected": 10,
+        "worms": 12
+      },
+      {
+        "pop": "Femunden",
+        "group": "native",
+        "n": 22,
+        "infected": 8,
+        "worms": 11
+      },
+      {
+        "pop": "Sørli",
+        "group": "native",
+        "n": 19,
+        "infected": 10,
+        "worms": 16
+      },
+      {
+        "pop": "Stuorajavri",
+        "group": "native",
+        "n": 21,
+        "infected": 10,
+        "worms": 35
+      },
+      {
+        "pop": "Tana",
+        "group": "native",
+        "n": 25,
+        "infected": 6,
+        "worms": 7
+      },
+      {
+        "pop": "Asdøltjern",
+        "group": "native",
+        "n": 40,
+        "infected": 0,
+        "worms": 0
+      },
+      {
+        "pop": "Sagelva",
+        "group": "native",
+        "n": 54,
+        "infected": 1,
+        "worms": 1
+      },
+      {
+        "pop": "Fiskebekktjern",
+        "group": "native",
+        "n": 20,
+        "infected": 0,
+        "worms": 0
+      },
+      {
+        "pop": "Landsjøen",
+        "group": "native",
+        "n": 17,
+        "infected": 0,
+        "worms": 0
+      },
+      {
+        "pop": "Ørteren",
+        "group": "introduced",
+        "n": 20,
+        "infected": 5,
+        "worms": 11
+      },
+      {
+        "pop": "Strandavatn",
+        "group": "introduced",
+        "n": 33,
+        "infected": 14,
+        "worms": 32
+      },
+      {
+        "pop": "Stolsvatnet",
+        "group": "introduced",
+        "n": 60,
+        "infected": 35,
+        "worms": 129
+      },
+      {
+        "pop": "Hustjern",
+        "group": "introduced",
+        "n": 16,
+        "infected": 5,
+        "worms": 6
+      },
+      {
+        "pop": "Hallingsdalselva",
+        "group": "introduced",
+        "n": 22,
+        "infected": 10,
+        "worms": 18
+      },
+      {
+        "pop": "Tisleia",
+        "group": "introduced",
+        "n": 40,
+        "infected": 15,
+        "worms": 36
+      },
+      {
+        "pop": "Bygdin",
+        "group": "introduced",
+        "n": 36,
+        "infected": 5,
+        "worms": 6
+      },
+      {
+        "pop": "Vinstri",
+        "group": "introduced",
+        "n": 28,
+        "infected": 18,
+        "worms": 20
+      },
+      {
+        "pop": "Vinstervatna Ø",
+        "group": "introduced",
+        "n": 122,
+        "infected": 11,
+        "worms": 14
+      },
+      {
+        "pop": "Birisjøen",
+        "group": "introduced",
+        "n": 21,
+        "infected": 10,
+        "worms": 12
+      },
+      {
+        "pop": "Otta",
+        "group": "introduced",
+        "n": 8,
+        "infected": 8,
+        "worms": 21
+      },
+      {
+        "pop": "Mjåvatn",
+        "group": "introduced",
+        "n": 18,
+        "infected": 0,
+        "worms": 0
+      },
+      {
+        "pop": "Totak",
+        "group": "introduced",
+        "n": 20,
+        "infected": 1,
+        "worms": 1
+      },
+      {
+        "pop": "Møsvatn",
+        "group": "introduced",
+        "n": 17,
+        "infected": 0,
+        "worms": 0
+      },
+      {
+        "pop": "Follsjå",
+        "group": "introduced",
+        "n": 15,
+        "infected": 0,
+        "worms": 0
+      },
+      {
+        "pop": "Stigstuv",
+        "group": "introduced",
+        "n": 52,
+        "infected": 0,
+        "worms": 0
+      },
+      {
+        "pop": "Lægreid",
+        "group": "introduced",
+        "n": 54,
+        "infected": 0,
+        "worms": 0
+      },
+      {
+        "pop": "Tunhovd",
+        "group": "introduced",
+        "n": 33,
+        "infected": 1,
+        "worms": 1
+      },
+      {
+        "pop": "Kippesjøen",
+        "group": "introduced",
+        "n": 17,
+        "infected": 0,
+        "worms": 0
+      },
+      {
+        "pop": "Heggefjorden",
+        "group": "introduced",
+        "n": 25,
+        "infected": 4,
+        "worms": 4
+      },
+      {
+        "pop": "Vinstrervana V",
+        "group": "introduced",
+        "n": 44,
+        "infected": 0,
+        "worms": 0
+      },
+      {
+        "pop": "Grovi",
+        "group": "introduced",
+        "n": 20,
+        "infected": 1,
+        "worms": 1
+      },
+      {
+        "pop": "Jølstervatn",
+        "group": "introduced",
+        "n": 38,
+        "infected": 0,
+        "worms": 0
+      },
+      {
+        "pop": "Lesjaskogsvatn",
+        "group": "introduced",
+        "n": 16,
+        "infected": 2,
+        "worms": 2
+      },
+      {
+        "pop": "Glasåtjhern",
+        "group": "introduced",
+        "n": 10,
+        "infected": 0,
+        "worms": 0
+      },
+      {
+        "pop": "Essandsjøen",
+        "group": "introduced",
+        "n": 30,
+        "infected": 3,
+        "worms": 3
+      },
+      {
+        "pop": "Risvatnet",
+        "group": "introduced",
+        "n": 20,
+        "infected": 0,
+        "worms": 0
+      },
+      {
+        "pop": "Limingen",
+        "group": "introduced",
+        "n": 20,
+        "infected": 0,
+        "worms": 0
+      },
+      {
+        "pop": "Store Majavatn",
+        "group": "introduced",
+        "n": 16,
+        "infected": 0,
+        "worms": 0
+      }
+    ]
+  }
+}

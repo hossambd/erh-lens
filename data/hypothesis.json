@@ -1,0 +1,94 @@
+{
+  "id": "ERH",
+  "name": "Enemy release hypothesis",
+  "networkDefinition": {
+    "text": "The absence of enemies in the exotic range is a cause of invasion success.",
+    "source": "Hi Knowledge invasion biology hypothesis network (after Jeschke et al. 2012)",
+    "url": "https://hi-knowledge.org/invasion-biology/"
+  },
+  "revisedDefinition": {
+    "text": "A reduced pressure by enemies in the non-native range contributes to invasion success.",
+    "source": "Heger, Jeschke, Bernard-Verdier, Musseau & Mietchen 2024, Research Ideas and Outcomes 10: e107393",
+    "url": "https://doi.org/10.3897/rio.10.e107393",
+    "why": "Enemies are rarely fully absent in the new range; “enemy pressure” combines the number of enemy species, their individuals and their per-capita impact."
+  },
+  "definitions": [
+    { "year": 2024, "text": "A reduced pressure by enemies in the non-native range contributes to invasion success", "source": "Heger et al. 2024" },
+    { "year": 2023, "text": "Non-native species may rapidly increase in abundance and distribution due to enemy release: the absence, or reduction, of regulation by natural enemies", "source": "Daly et al. 2023, p. 6" },
+    { "year": 2020, "text": "The partial release of enemies in the exotic range is a cause of invasion success", "source": "Enders et al., p. 981, based on Colautti et al. 2004 (“enemy reduction”)" },
+    { "year": 2012, "text": "The absence of enemies in the exotic range is a cause of invasion success", "source": "Jeschke et al. 2012, p. 3" },
+    { "year": 2009, "text": "Upon entry into a new range, invader loses its natural enemies (herbivores, pathogens) that limit its population size in its home (native) range.", "source": "Catford et al. 2009" },
+    { "year": 2002, "text": "plant species, on introduction to an exotic region, should experience a decrease in regulation by herbivores and other natural enemies, resulting in an increase in distribution and abundance", "source": "Keane & Crawley 2002, p. 164" }
+  ],
+  "definitionsSource": { "label": "Heger et al. 2024, Table 1", "url": "https://doi.org/10.3897/rio.10.e107393" },
+  "variants": [
+    { "qid": "Q122204692", "subject": "reduced pressure by enemies in the non-native range", "relation": "contributes to", "object": "invasion success", "type": "causal", "basedOn": "Heger et al. 2024" },
+    { "qid": "Q124251906", "subject": "reduced per capita effect of enemies on species in the non-native range", "relation": "increases", "object": "population-level performance of non-native species", "type": "causal", "basedOn": "Brian & Catford 2023" },
+    { "qid": "Q124288192", "subject": "changed richness and abundance of enemies in the non-native range", "relation": "increases", "object": "population-level performance of non-native species", "type": "causal", "basedOn": "Brian & Catford 2023" },
+    { "qid": "Q124288203", "subject": "adaptation in response to enemy release in the non-native range", "relation": "increases", "object": "population-level performance of non-native species", "type": "causal", "basedOn": "Brian & Catford 2023" },
+    { "qid": "Q124288494", "subject": "transport to non-native range", "relation": "decreases", "object": "number of enemies", "type": "causal", "basedOn": "Heger & Jeschke 2018" },
+    { "qid": "Q124288495", "subject": "reduced pressure by generalist enemies in the non-native range", "relation": "contributes to", "object": "invasion success", "type": "causal", "basedOn": "Heger & Jeschke 2018" },
+    { "qid": "Q124288498", "subject": "reduced pressure by specialist enemies in the non-native range", "relation": "contributes to", "object": "invasion success", "type": "causal", "basedOn": "Heger & Jeschke 2018" },
+    { "qid": "Q118696022", "subject": "number of enemies of invasive species", "relation": "has smaller value than", "object": "number of enemies of native species", "type": "comparative", "basedOn": "Heger & Jeschke 2014" },
+    { "qid": "Q124288505", "subject": "number of enemies of invasive species in its non-native range", "relation": "has smaller value than", "object": "number of enemies of invasive species in its native range", "type": "comparative", "basedOn": "Heger & Jeschke 2014" },
+    { "qid": "Q124288510", "subject": "reduced pressure by enemies in the non-native range", "relation": "increases", "object": "performance of non-native species", "type": "causal", "basedOn": "Heger & Jeschke 2014" },
+    { "qid": "Q124288516", "subject": "absence of enemies in the non-native range", "relation": "contributes to", "object": "invasion success", "type": "causal", "basedOn": "Jeschke et al. 2012" }
+  ],
+  "variantsSource": { "label": "Heger et al. 2024, Table 2", "url": "https://doi.org/10.3897/rio.10.e107393" },
+  "lens": [
+    {
+      "qid": "Q124288505",
+      "short": "Fewer enemies than at home",
+      "plain": "An invader has fewer enemy species in its new range than in its native range.",
+      "rule": { "comparisons": ["HA"], "measures": ["richness"], "enemySets": null, "requireAbsent": false, "outcome": null }
+    },
+    {
+      "qid": "Q118696022",
+      "short": "Fewer enemies than natives",
+      "plain": "An invader has fewer enemy species than the native species around it.",
+      "rule": { "comparisons": ["AN"], "measures": ["richness"], "enemySets": null, "requireAbsent": false, "outcome": null }
+    },
+    {
+      "qid": "Q124288494",
+      "short": "Transport sheds enemies",
+      "plain": "Being moved to a new range reduces the number of enemies a species carries.",
+      "rule": { "comparisons": ["HA"], "measures": ["richness"], "enemySets": null, "requireAbsent": false, "outcome": null }
+    },
+    {
+      "qid": "Q124288516",
+      "short": "Absence of enemies → success",
+      "plain": "Enemies are absent in the new range, and that absence causes invasion success.",
+      "rule": { "comparisons": ["HA", "AN"], "measures": ["richness", "prevalence", "abundance"], "enemySets": null, "requireAbsent": true, "outcome": "invasion success" }
+    },
+    {
+      "qid": "Q124288498",
+      "short": "Fewer specialists → success",
+      "plain": "Reduced pressure from specialist enemies contributes to invasion success.",
+      "rule": { "comparisons": ["HA", "AN"], "measures": ["richness", "prevalence", "abundance"], "enemySets": ["specialist"], "requireAbsent": false, "outcome": "invasion success" }
+    },
+    {
+      "qid": "Q122204692",
+      "short": "Reduced pressure → success",
+      "plain": "Reduced enemy pressure (fewer enemy species, fewer individuals or a weaker impact) contributes to invasion success.",
+      "rule": { "comparisons": ["HA", "AN"], "measures": ["richness", "prevalence", "abundance"], "enemySets": null, "requireAbsent": false, "outcome": "invasion success" }
+    },
+    {
+      "qid": "Q124288510",
+      "short": "Reduced pressure → performance",
+      "plain": "Reduced enemy pressure increases the performance (growth, survival, reproduction) of the invader.",
+      "rule": { "comparisons": ["HA", "AN"], "measures": ["richness", "prevalence", "abundance"], "enemySets": null, "requireAbsent": false, "outcome": "performance" }
+    }
+  ],
+  "defaultLens": "Q122204692",
+  "chain": [
+    { "id": "introduction", "label": "Introduction", "detail": ["transport to the", "non-native range"] },
+    { "id": "enemies", "label": "Enemy loss", "detail": ["fewer enemy species,", "individuals, impacts"] },
+    { "id": "performance", "label": "Performance rises", "detail": ["growth, survival,", "reproduction"] },
+    { "id": "success", "label": "Invasion success", "detail": ["spread, abundance,", "impact"] }
+  ],
+  "codeGrammar": {
+    "comparison": { "HA": "home vs away (native vs invaded range of the same species)", "AN": "aliens vs natives (invader vs native species in the same place)", "INi": "invasive vs non-invasive aliens", "A": "aliens only" },
+    "indicator": { "I": "infestation (enemy numbers, prevalence)", "D": "damage", "P": "performance of the invader" },
+    "enemy": { "s": "specialist enemies", "g": "generalist enemies" }
+  }
+}

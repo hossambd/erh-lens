@@ -1,0 +1,84 @@
+<script lang="ts">
+  import { route } from './lib/router.svelte';
+  import SiteHeader from './components/SiteHeader.svelte';
+  import SiteFooter from './components/SiteFooter.svelte';
+  import SourceDrawer from './components/SourceDrawer.svelte';
+  import Tour from './components/Tour.svelte';
+  import { tour } from './lib/tour.svelte';
+  import Overview from './views/Overview.svelte';
+  import Compare from './views/Compare.svelte';
+  import Lens from './views/Lens.svelte';
+  import Differences from './views/Differences.svelte';
+  import Evidence from './views/Evidence.svelte';
+  import Sheet from './views/Sheet.svelte';
+  import About from './views/About.svelte';
+
+  const TITLES = {
+    overview: 'Overview',
+    compare: 'H-O-C-E comparison',
+    lens: 'Definition lens',
+    differences: 'Differences',
+    evidence: 'Evidence',
+    sheet: 'Expert sheet',
+    about: 'Method',
+  } as const;
+
+  // Scroll to the top when the view changes, but not when a source opens over it.
+  let lastView = $state(route.view);
+  $effect(() => {
+    if (route.view !== lastView) {
+      lastView = route.view;
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
+    document.title = `${TITLES[route.view]} · ERH Lens`;
+  });
+</script>
+
+<a class="skip" href="#main">Skip to content</a>
+<SiteHeader />
+
+<main id="main" tabindex="-1" class:touring={tour.active}>
+  {#if route.view === 'overview'}
+    <Overview />
+  {:else if route.view === 'compare'}
+    <Compare />
+  {:else if route.view === 'lens'}
+    <Lens />
+  {:else if route.view === 'differences'}
+    <Differences />
+  {:else if route.view === 'evidence'}
+    <Evidence />
+  {:else if route.view === 'sheet'}
+    <Sheet />
+  {:else}
+    <About />
+  {/if}
+</main>
+
+<SiteFooter />
+<SourceDrawer />
+<Tour />
+
+<style>
+  main {
+    min-height: 70vh;
+    outline: none;
+    padding-bottom: 40px;
+  }
+  main.touring {
+    padding-bottom: 240px;
+  }
+  .skip {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 100;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+  .skip:focus {
+    top: 12px;
+  }
+</style>

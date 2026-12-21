@@ -1,0 +1,143 @@
+{
+  "source": "https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Enemy_release.xlsx",
+  "rows": 248,
+  "verdicts": {
+    "Supported": 105,
+    "Questioned": 101,
+    "Undecided": 42
+  },
+  "byIndicator": {
+    "D": {
+      "Questioned": 35,
+      "Supported": 44,
+      "Undecided": 12
+    },
+    "I": {
+      "Supported": 49,
+      "Questioned": 34,
+      "Undecided": 19
+    },
+    "P": {
+      "Questioned": 32,
+      "Supported": 12,
+      "Undecided": 11
+    }
+  },
+  "byComparison": {
+    "A": {
+      "Questioned": 3,
+      "Supported": 2
+    },
+    "AN": {
+      "Questioned": 60,
+      "Supported": 52,
+      "Undecided": 25
+    },
+    "HA": {
+      "Supported": 49,
+      "Questioned": 19,
+      "Undecided": 16
+    },
+    "INi": {
+      "Supported": 2,
+      "Questioned": 19,
+      "Undecided": 1
+    }
+  },
+  "byHabitat": {
+    "Freshwater": {
+      "Supported": 9,
+      "Questioned": 6,
+      "Undecided": 4
+    },
+    "Marine": {
+      "Questioned": 5,
+      "Supported": 9,
+      "Undecided": 3
+    },
+    "Terrestrial": {
+      "Supported": 87,
+      "Questioned": 90,
+      "Undecided": 35
+    }
+  },
+  "byCell": {
+    "HA": {
+      "I": {
+        "Supported": 25,
+        "Questioned": 10,
+        "Undecided": 7
+      },
+      "D": {
+        "Questioned": 6,
+        "Supported": 17,
+        "Undecided": 3
+      },
+      "P": {
+        "Supported": 7,
+        "Undecided": 6,
+        "Questioned": 3
+      }
+    },
+    "AN": {
+      "I": {
+        "Questioned": 20,
+        "Undecided": 12,
+        "Supported": 24
+      },
+      "D": {
+        "Questioned": 19,
+        "Supported": 25,
+        "Undecided": 8
+      },
+      "P": {
+        "Questioned": 21,
+        "Undecided": 5,
+        "Supported": 3
+      }
+    },
+    "INi": {
+      "I": {
+        "Questioned": 4
+      },
+      "D": {
+        "Supported": 2,
+        "Questioned": 10,
+        "Undecided": 1
+      },
+      "P": {
+        "Questioned": 5
+      }
+    },
+    "A": {
+      "P": {
+        "Questioned": 3,
+        "Supported": 2
+      }
+    }
+  },
+  "byCellFreshwater": {
+    "HA": {
+      "I": {
+        "Supported": 4,
+        "Questioned": 2,
+        "Undecided": 2
+      },
+      "P": {
+        "Supported": 1
+      }
+    },
+    "AN": {
+      "I": {
+        "Supported": 3,
+        "Questioned": 4,
+        "Undecided": 2
+      },
+      "P": {
+        "Supported": 1
+      }
+    },
+    "INi": {},
+    "A": {}
+  }
+}

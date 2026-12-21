@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/hossambd/erh-lens/data/schema/study.schema.json",
+  "title": "Study",
+  "description": "One publication, its H-O-C-E statements bound to verbatim passages, a dimension profile and normalized results.",
+  "type": "object",
+  "required": ["id", "label", "title", "authors", "year", "journal", "doi", "license", "openCopy", "verdict", "profile", "results", "items"],
+  "properties": {
+    "id": { "enum": ["sheath2015", "pettersen2016", "deng2025"] },
+    "label": { "type": "string" },
+    "title": { "type": "string", "minLength": 10 },
+    "authors": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "year": { "type": "integer", "minimum": 1990, "maximum": 2030 },
+    "journal": { "type": "string" },
+    "doi": { "type": "string", "pattern": "^10\\." },
+    "license": { "type": "string", "pattern": "^CC BY" },
+    "openCopy": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": { "kind": { "enum": ["pdf", "fulltext"] } }
+    },
+    "verdict": {
+      "type": "object",
+      "required": ["authors", "authorsText", "expert"],
+      "properties": {
+        "authors": { "enum": ["supported", "partial", "not-supported", "mixed", "not-tested"] },
+        "expert": {
+          "type": "object",
+          "required": ["inSheet", "code", "verdict"],
+          "properties": { "verdict": { "enum": ["Supported", "Undecided", "Questioned"] } }
+        }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["code", "text", "items"],
+        "properties": {
+          "code": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "text": { "type": "string", "minLength": 3 },
+          "items": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "comparison", "measure", "enemySet", "direction", "text", "evidence"],
+        "properties": {
+          "comparison": { "enum": ["HA", "AN"] },
+          "measure": { "enum": ["richness", "prevalence", "abundance"] },
+          "enemySet": { "enum": ["native-range", "all", "specialist"] },
+          "direction": { "enum": ["lower", "equal", "higher", "absent"] },
+          "evidence": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["id", "facet", "aspect", "label", "summary", "quote", "anchor"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^(sheath2015|pettersen2016|deng2025)\\.[hoce]\\.[a-z0-9]+$" },
+          "facet": { "enum": ["H", "O", "C", "E"] },
+          "aspect": { "type": "string" },
+          "label": { "type": "string", "minLength": 3 },
+          "summary": { "type": "string", "minLength": 10 },
+          "quote": { "type": "string", "minLength": 20 },
+          "stance": { "enum": ["supports", "contradicts", "neutral"], "description": "Evidence statements only: does the finding support or contradict the prediction of fewer enemies in the new range, or is it neutral?" },
+          "stanceNote": { "type": "string" },
+          "anchor": {
+            "type": "object",
+            "required": ["section"],
+            "properties": {
+              "section": { "type": "string" },
+              "pdfPage": { "type": "integer", "minimum": 1 },
+              "table": { "type": "string", "pattern": "^Table \\d" },
+              "figure": { "type": "string", "pattern": "^Fig\\. \\d" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

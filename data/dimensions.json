@@ -1,0 +1,16 @@
+[
+  { "key": "claim", "label": "What the claim says", "kind": "meaning", "why": "A causal claim about invasion success and a comparison of parasite counts are different hypotheses, even under one name." },
+  { "key": "enemySet", "label": "Which enemies count", "kind": "meaning", "why": "Counting only co-evolved native-range parasites, or every parasite including local ones, can turn support into no support on the same data." },
+  { "key": "release", "label": "What “release” means", "kind": "meaning", "why": "Release as loss of species ignores load; release as reduced pressure counts fewer worms per host too." },
+  { "key": "comparison", "label": "Compared against what", "kind": "meaning", "why": "Home vs away and invader vs natives are separate sub-hypotheses with separate Wikidata items (Q124288505, Q118696022)." },
+  { "key": "metric", "label": "Metric", "kind": "measurement", "why": "Counts, prevalence and worms per host are different instruments for the same quantity." },
+  { "key": "baseline", "label": "Native-range baseline", "kind": "measurement", "why": "A literature baseline inflates native richness when many studies exist; own sampling controls effort." },
+  { "key": "standardization", "label": "Sample-size correction", "kind": "measurement", "why": "Richness grows with sampling effort; each paper corrects for it differently." },
+  { "key": "covariates", "label": "Covariates", "kind": "measurement", "why": "Host size or host genetics can mimic or mask release." },
+  { "key": "level", "label": "Level of analysis", "kind": "measurement", "why": "Population totals and per-host loads can move in different directions." },
+  { "key": "taxon", "label": "Host taxon", "kind": "context", "why": "Fishes and bivalves host very different parasite communities." },
+  { "key": "region", "label": "Region", "kind": "context", "why": "Regional parasite pools set how much a host can acquire locally." },
+  { "key": "introduction", "label": "Introduction distance", "kind": "context", "why": "A within-country translocation crosses fewer barriers than an intercontinental introduction, so less release is expected." },
+  { "key": "lifecycle", "label": "Parasite life cycles", "kind": "context", "why": "Direct-cycle parasites travel with their host; multi-host parasites need missing intermediate hosts." },
+  { "key": "habitat", "label": "Habitat", "kind": "context", "why": "Temperature and water body type shape parasite survival and transmission." }
+]

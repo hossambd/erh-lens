@@ -1,0 +1,589 @@
+{
+  "id": "deng2025",
+  "label": "Deng 2025",
+  "short": "Deng et al. 2025",
+  "title": "Enemy release: loss of parasites in invasive freshwater bivalves Sinanodonta woodiana and Corbicula fluminea",
+  "authors": [
+    "Binglin Deng",
+    "Nicoletta Riccardi",
+    "Pin Nie",
+    "Maria Urbańska",
+    "Timo J. Marjomäki",
+    "Wojciech Andrzejewski",
+    "Małgorzata Ożgo",
+    "Keiko Nakamura",
+    "Jouni Taskinen"
+  ],
+  "year": 2025,
+  "journal": "Ecography",
+  "volume": "2026(8)",
+  "pages": "e07847",
+  "doi": "10.1002/ecog.07847",
+  "license": "CC BY",
+  "openCopy": {
+    "kind": "pdf",
+    "pdf": "https://jyx.jyu.fi/bitstreams/9e22d39c-2e69-4c32-a1ed-78e8ab4147a3/download",
+    "pagePrefix": "deng2025",
+    "pageCount": 14,
+    "printedPageOffset": -1,
+    "printedPageStyle": "article",
+    "repository": "https://urn.fi/URN:NBN:fi:jyu-202512199488",
+    "scanned": true,
+    "ocr": "deng2025"
+  },
+  "system": {
+    "hosts": "2 invasive bivalves",
+    "hostsLong": "Sinanodonta woodiana (Chinese pond mussel) and Corbicula fluminea (Asian clam)",
+    "parasites": "All parasite taxa found by dissection, from ciliates and trematodes to mites, chironomids, leeches, oligochaetes and bitterling larvae",
+    "region": "China (native) vs Poland, Italy and Spain (invaded)",
+    "design": "Biogeographical comparison with the authors' own sampling in both ranges"
+  },
+  "headline": "Asian bivalves in Europe carry a third of their native parasite load, and European Asian clams carry none at all.",
+  "verdict": {
+    "authors": "supported",
+    "authorsText": "supports “one aspect of the enemy release hypothesis”",
+    "expert": {
+      "inSheet": false,
+      "code": "HAI",
+      "verdict": "Supported",
+      "codedHere": true
+    }
+  },
+  "profile": {
+    "claim": {
+      "code": [
+        "pressure"
+      ],
+      "text": "A comparison of parasite pressure in the invaded and native ranges, which the authors call “one aspect” of ERH.",
+      "items": [
+        "deng2025.h.hypothesis",
+        "deng2025.e.conclusion"
+      ]
+    },
+    "enemySet": {
+      "code": [
+        "all"
+      ],
+      "text": "Every parasite taxon found by dissection, from ciliates to leeches.",
+      "items": [
+        "deng2025.o.indicators"
+      ]
+    },
+    "release": {
+      "code": [
+        "richness",
+        "prevalence"
+      ],
+      "text": "Release = lower parasite pressure, meaning fewer taxa and a lower summed prevalence.",
+      "items": [
+        "deng2025.o.indicators"
+      ]
+    },
+    "comparison": {
+      "code": [
+        "HA"
+      ],
+      "text": "Native range (China) vs invaded range (Europe).",
+      "items": [
+        "deng2025.o.design"
+      ]
+    },
+    "metric": {
+      "code": [
+        "standardized-richness",
+        "summed-prevalence",
+        "taxa-per-host"
+      ],
+      "text": "Standardized taxon richness, sum of prevalences, and taxa per host.",
+      "items": [
+        "deng2025.o.indicators"
+      ]
+    },
+    "baseline": {
+      "code": [
+        "own-sampling"
+      ],
+      "text": "Both ranges sampled by the authors' group; part of the European data from their earlier studies.",
+      "items": [
+        "deng2025.o.china",
+        "deng2025.o.europe"
+      ]
+    },
+    "standardization": {
+      "code": [
+        "bootstrap"
+      ],
+      "text": "Bootstrap resampling to 17 or 19 hosts per population.",
+      "items": [
+        "deng2025.o.bootstrap"
+      ]
+    },
+    "covariates": {
+      "code": [
+        "host-length"
+      ],
+      "text": "Host shell length.",
+      "items": [
+        "deng2025.o.ancova",
+        "deng2025.o.glmm"
+      ]
+    },
+    "level": {
+      "code": [
+        "population",
+        "individual"
+      ],
+      "text": "Population and individual host level.",
+      "items": [
+        "deng2025.o.indicators"
+      ]
+    },
+    "taxon": {
+      "code": [
+        "bivalve"
+      ],
+      "text": "Two freshwater bivalves.",
+      "items": [
+        "deng2025.c.sites"
+      ]
+    },
+    "region": {
+      "code": [
+        "china",
+        "europe"
+      ],
+      "text": "China vs Poland, Italy and Spain.",
+      "items": [
+        "deng2025.c.sites"
+      ]
+    },
+    "introduction": {
+      "code": [
+        "intercontinental"
+      ],
+      "text": "Asia to Europe, established in the 1970s and 1980s.",
+      "items": [
+        "deng2025.c.established"
+      ]
+    },
+    "lifecycle": {
+      "code": [
+        "mixed"
+      ],
+      "text": "Mixed, including multi-host trematodes and bitterling larvae.",
+      "items": [
+        "deng2025.e.lost"
+      ]
+    },
+    "habitat": {
+      "code": [
+        "lakes-rivers"
+      ],
+      "text": "Lakes, rivers, ponds and canals.",
+      "items": [
+        "deng2025.c.sites"
+      ]
+    }
+  },
+  "results": [
+    {
+      "id": "deng2025.r.richness",
+      "comparison": "HA",
+      "measure": "richness",
+      "enemySet": "all",
+      "direction": "lower",
+      "host": "S. woodiana",
+      "text": "Standardized parasite taxon richness 2.1× higher in the native range.",
+      "evidence": [
+        "deng2025.e.numbers"
+      ]
+    },
+    {
+      "id": "deng2025.r.prevalence",
+      "comparison": "HA",
+      "measure": "prevalence",
+      "enemySet": "all",
+      "direction": "lower",
+      "host": "S. woodiana",
+      "text": "Summed prevalence 3.0× higher in the native range.",
+      "evidence": [
+        "deng2025.e.numbers",
+        "deng2025.e.table2"
+      ]
+    },
+    {
+      "id": "deng2025.r.lost",
+      "comparison": "HA",
+      "measure": "richness",
+      "enemySet": "native-range",
+      "direction": "lower",
+      "host": "S. woodiana",
+      "text": "Five of nine native-range parasite taxa were not found in Europe.",
+      "evidence": [
+        "deng2025.e.lost"
+      ]
+    },
+    {
+      "id": "deng2025.r.cfluminea",
+      "comparison": "HA",
+      "measure": "richness",
+      "enemySet": "all",
+      "direction": "absent",
+      "host": "C. fluminea",
+      "text": "All 418 European C. fluminea from 7 populations were parasite-free.",
+      "evidence": [
+        "deng2025.e.cfluminea"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "deng2025.h.abstract",
+      "facet": "H",
+      "aspect": "definition",
+      "label": "ERH as defined in the abstract",
+      "summary": "Release during invasion gives a competitive advantage.",
+      "quote": "The enemy release hypothesis posits that invasive species are released from enemies during the invasion process, giving them a competitive advantage in the new environment.",
+      "anchor": {
+        "section": "Abstract",
+        "pdfPage": 2
+      }
+    },
+    {
+      "id": "deng2025.h.intro",
+      "facet": "H",
+      "aspect": "definition",
+      "label": "ERH, citing the 2024 definition",
+      "summary": "Adopts Heger et al. 2024: reduced enemy pressure contributes to invasion success.",
+      "quote": "It proposed that when a species is introduced to a new environment, it may encounter reduced pressure from enemies which contributes to invasion success (Heger et al. 2024).",
+      "anchor": {
+        "section": "Introduction",
+        "pdfPage": 3
+      }
+    },
+    {
+      "id": "deng2025.h.fundamental",
+      "facet": "H",
+      "aspect": "critique",
+      "label": "Which part is tested",
+      "summary": "The authors single out parasite loss as the “fundamental aspect” and test only that.",
+      "quote": "Thus, the fundamental aspect of ERH – parasite loss as a result of invasion – remains untested for freshwater bivalves in Europe.",
+      "anchor": {
+        "section": "Introduction",
+        "pdfPage": 3
+      }
+    },
+    {
+      "id": "deng2025.h.hypothesis",
+      "facet": "H",
+      "aspect": "question",
+      "label": "Research hypothesis",
+      "summary": "European populations face lower parasite pressure than Chinese ones.",
+      "quote": "We hypothesized that the invasive populations of S. woodiana and C. fluminea in Europe experience lower parasite pressure than the native populations in China as predicted by ERH.",
+      "anchor": {
+        "section": "Introduction",
+        "pdfPage": 4
+      }
+    },
+    {
+      "id": "deng2025.o.indicators",
+      "facet": "O",
+      "aspect": "metric",
+      "label": "Three indicators of parasite pressure",
+      "summary": "Taxon richness and summed prevalence per population, plus parasite taxa per individual host.",
+      "quote": "We used three parasite pressure indicators in this study: parasite taxon richness and sum of prevalences of all parasite taxa per population as indicator for parasite load in population level (Torchin et al. 2003, Lafferty et al. 2010, Taskinen et al. 2021, Deng et al. 2025a), and number of parasite taxa harbored by each host individual (PTi) as indicator for parasite load in individual level.",
+      "anchor": {
+        "section": "Introduction",
+        "pdfPage": 4
+      }
+    },
+    {
+      "id": "deng2025.o.design",
+      "facet": "O",
+      "aspect": "comparison",
+      "label": "Biogeographical design",
+      "summary": "Each species is compared between its native range in China and its invaded range in Europe.",
+      "quote": "To conduct a biogeographical comparison of parasitism patterns between invasive and native populations, we collected specimens of S. woodiana and C. fluminea from both their invasive range (Europe) and native range (China) (Fig. 1).",
+      "anchor": {
+        "section": "Material and methods",
+        "pdfPage": 4,
+        "figure": "Fig. 1"
+      }
+    },
+    {
+      "id": "deng2025.o.china",
+      "facet": "O",
+      "aspect": "baseline",
+      "label": "Native-range baseline",
+      "summary": "The authors sampled the native range in the field from 2020 to 2022.",
+      "quote": "Field sampling of bivalves in China was conducted between April 2020 and March 2022.",
+      "anchor": {
+        "section": "Material and methods · Sampling in the original range",
+        "pdfPage": 4,
+        "table": "Table 1"
+      }
+    },
+    {
+      "id": "deng2025.o.europe",
+      "facet": "O",
+      "aspect": "sampling",
+      "label": "Invaded-range data",
+      "summary": "Most European data come from the group's earlier studies; the Spanish sites are new.",
+      "quote": "European data (invaded range) were mostly collected for previous studies (Taskinen et al. 2021, Deng et al. 2025a), except for the samples from the Canal Imperial de Aragón and the River Ebro.",
+      "anchor": {
+        "section": "Material and methods · Sampling in the invaded range",
+        "pdfPage": 4
+      }
+    },
+    {
+      "id": "deng2025.o.bootstrap",
+      "facet": "O",
+      "aspect": "standardization",
+      "label": "Correcting richness for sample size",
+      "summary": "Richness is bootstrapped to a fixed 17 or 19 hosts per population.",
+      "quote": "To account for sample size variation, parasite taxon richness was standardized via bootstrapping: 2000 random resamples (with replacement) of 17 (S. woodiana) or 19 (C. fluminea) individuals were drawn from the larger samples (real samples).",
+      "anchor": {
+        "section": "Material and methods · Population-level analysis",
+        "pdfPage": 6
+      }
+    },
+    {
+      "id": "deng2025.o.ancova",
+      "facet": "O",
+      "aspect": "test",
+      "label": "Population-level test",
+      "summary": "Rank-based ANCOVA, native vs invaded, with mean host length as covariate.",
+      "quote": "Rank-transformation-based one-way analysis of covariance (ANCOVA) was applied to compare the population-specific standardized parasite taxon richness and the sum of prevalences of parasites (no standardization required) between native and invaded ranges (China and Europe), where average length (mm) was used as a covariate in the analysis.",
+      "anchor": {
+        "section": "Material and methods · Population-level analysis",
+        "pdfPage": 6
+      }
+    },
+    {
+      "id": "deng2025.o.glmm",
+      "facet": "O",
+      "aspect": "covariates",
+      "label": "Individual-level model",
+      "summary": "A GLMM on parasite taxa per host, with range and host length as fixed effects and site as random effect.",
+      "quote": "Generalized linear mixed model (GLMM) with the host-individual-specific number of parasite taxa (PTi) as the response variable, range of sites (native or invaded) (R) and length of individuals (L) as fixed effect and sampling site (waterbody) (S) as a nested random effect",
+      "anchor": {
+        "section": "Material and methods · Individual-level analysis",
+        "pdfPage": 6
+      }
+    },
+    {
+      "id": "deng2025.c.established",
+      "facet": "C",
+      "aspect": "introduction",
+      "label": "Time since introduction",
+      "summary": "Both species have been established in Europe for 40 to 50 years.",
+      "quote": "Corbicula fluminea and S. woodiana are both native to Asia and established in Europe during the 1970s–1980s",
+      "anchor": {
+        "section": "Introduction",
+        "pdfPage": 3
+      }
+    },
+    {
+      "id": "deng2025.c.origin",
+      "facet": "C",
+      "aspect": "setting",
+      "label": "Known source region",
+      "summary": "European S. woodiana trace back to the Yangtze basin, where the native samples were taken.",
+      "quote": "all European S. woodiana originate from the Yangtze River basin, China",
+      "anchor": {
+        "section": "Introduction",
+        "pdfPage": 3
+      }
+    },
+    {
+      "id": "deng2025.c.sites",
+      "facet": "C",
+      "aspect": "system",
+      "label": "Invaded-range sites",
+      "summary": "S. woodiana from four Polish and two Italian waters.",
+      "quote": "For S. woodiana, data included 210 individuals from six populations, located in Poland (Czarny Młyn Pond, Warta-Gopło Canal, Nowy Lipsk Pond, Lake Gosławskie) and Italy (Lake Varese, Lake Maggiore) (Table 1).",
+      "anchor": {
+        "section": "Material and methods · Sampling in the invaded range",
+        "pdfPage": 4,
+        "table": "Table 1"
+      }
+    },
+    {
+      "id": "deng2025.c.size",
+      "facet": "C",
+      "aspect": "limitation",
+      "label": "Stated limitation",
+      "summary": "For C. fluminea, native and European clams barely overlap in size.",
+      "quote": "size disparity, the length distributions did not overlap much between the native and invaded ranges",
+      "anchor": {
+        "section": "Material and methods · Individual-level analysis",
+        "pdfPage": 6
+      }
+    },
+    {
+      "id": "deng2025.e.numbers",
+      "facet": "E",
+      "aspect": "result",
+      "label": "Lower pressure on S. woodiana in Europe",
+      "summary": "Native populations carry 2.1× the parasite taxa and 3.0× the summed prevalence.",
+      "quote": "For S. woodiana, the average sample-size-standardized population-specific parasite taxon richness was 2.1 times as high, and sum of prevalence was 3.0 times as high in the native range (3 populations, 81 individuals studied) as in the invaded range (6 populations, 210 individuals studied).",
+      "anchor": {
+        "section": "Abstract",
+        "pdfPage": 2
+      },
+      "stance": "supports"
+    },
+    {
+      "id": "deng2025.e.cfluminea",
+      "facet": "E",
+      "aspect": "result",
+      "label": "C. fluminea parasite-free in Europe",
+      "summary": "Not one of 418 European Asian clams carried a parasite.",
+      "quote": "whereas all European C. fluminea were free of parasites (7 populations, 418 individuals studied)",
+      "anchor": {
+        "section": "Abstract",
+        "pdfPage": 2
+      },
+      "stance": "supports"
+    },
+    {
+      "id": "deng2025.e.lost",
+      "facet": "E",
+      "aspect": "result",
+      "label": "Parasite taxa lost",
+      "summary": "Five of the nine native-range parasite taxa of S. woodiana were not found in Europe.",
+      "quote": "Thus, five parasite taxa were ‘lost’, i.e. were found in the native range of S. woodiana but not in Europe",
+      "anchor": {
+        "section": "Results · Parasite taxa at the regional level",
+        "pdfPage": 6,
+        "table": "Table 2"
+      },
+      "stance": "supports"
+    },
+    {
+      "id": "deng2025.e.table2",
+      "facet": "E",
+      "aspect": "result",
+      "label": "Per-population prevalences",
+      "summary": "Table 2 lists each population's parasite taxa and summed prevalence; the native mean is 3.0× the invaded mean.",
+      "quote": "Table 2. Sinanodonta woodiana. Prevalences of infection (%) of the parasites",
+      "anchor": {
+        "section": "Results",
+        "pdfPage": 7,
+        "table": "Table 2"
+      },
+      "stance": "supports"
+    },
+    {
+      "id": "deng2025.e.cited",
+      "facet": "E",
+      "aspect": "cited",
+      "label": "Community-level evidence (cited, not tested here)",
+      "summary": "Earlier work by the same group found native mussels more parasitized than co-occurring invaders.",
+      "quote": "Community-level studies further support enemy release: Taskinen et al. (2021) and Deng et al. (2025a) observed higher parasite loads in native European mussels than in co-occurring invasive bivalves, suggesting that invaders benefit from reduced parasite pressure.",
+      "anchor": {
+        "section": "Introduction",
+        "pdfPage": 3
+      },
+      "stance": "neutral",
+      "stanceNote": "Cited from earlier work by the same group; not tested in this paper."
+    },
+    {
+      "id": "deng2025.e.conclusion",
+      "facet": "E",
+      "aspect": "verdict",
+      "label": "Authors' verdict",
+      "summary": "Supports one aspect, reduced parasite load; the link to invasion success is stated as possible, not tested.",
+      "quote": "Together, these results support one aspect of the enemy release hypothesis: invasive bivalves experience reduced parasite loads as a result of invasion, which may contribute to their success, given the costs typically imposed by parasitism.",
+      "anchor": {
+        "section": "Abstract",
+        "pdfPage": 2
+      }
+    }
+  ],
+  "evidenceData": {
+    "kind": "populations-prevalence-sum",
+    "caption": "Summed prevalence (%) of all parasite taxa in each S. woodiana population, read from Table 2. European C. fluminea: 0 in all 7 populations.",
+    "source": [
+      "deng2025.e.table2",
+      "deng2025.e.cfluminea"
+    ],
+    "rows": [
+      {
+        "pop": "Dongting",
+        "group": "native",
+        "n": 17,
+        "taxa": 7,
+        "prevalenceSum": 435
+      },
+      {
+        "pop": "Poyang",
+        "group": "native",
+        "n": 34,
+        "taxa": 7,
+        "prevalenceSum": 288
+      },
+      {
+        "pop": "Tuojiang",
+        "group": "native",
+        "n": 30,
+        "taxa": 7,
+        "prevalenceSum": 351
+      },
+      {
+        "pop": "Varese",
+        "group": "introduced",
+        "n": 26,
+        "taxa": 3,
+        "prevalenceSum": 138
+      },
+      {
+        "pop": "Maggiore",
+        "group": "introduced",
+        "n": 62,
+        "taxa": 4,
+        "prevalenceSum": 177
+      },
+      {
+        "pop": "Czarny Młyn",
+        "group": "introduced",
+        "n": 31,
+        "taxa": 3,
+        "prevalenceSum": 29
+      },
+      {
+        "pop": "Warta-Gopło",
+        "group": "introduced",
+        "n": 30,
+        "taxa": 5,
+        "prevalenceSum": 170
+      },
+      {
+        "pop": "Nowy Lipsk",
+        "group": "introduced",
+        "n": 31,
+        "taxa": 3,
+        "prevalenceSum": 167
+      },
+      {
+        "pop": "Gosławskie",
+        "group": "introduced",
+        "n": 30,
+        "taxa": 5,
+        "prevalenceSum": 36
+      }
+    ],
+    "verify": [
+      {
+        "pdfPage": 7,
+        "label": "n taxa",
+        "field": "taxa"
+      },
+      {
+        "pdfPage": 7,
+        "label": "prev. sum",
+        "field": "prevalenceSum"
+      }
+    ]
+  }
+}

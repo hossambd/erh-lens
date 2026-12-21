@@ -1,0 +1,112 @@
+{
+  "pettersen2016.h.abstract": {
+    "para": "abs0.p0",
+    "sectionTitle": "Abstract · Background",
+    "method": "text-search"
+  },
+  "pettersen2016.h.background": {
+    "para": "Sec1.p2",
+    "sectionTitle": "Background",
+    "method": "text-search"
+  },
+  "pettersen2016.h.discussion": {
+    "para": "Sec11.p0",
+    "sectionTitle": "Discussion",
+    "method": "text-search"
+  },
+  "pettersen2016.h.imprecise": {
+    "para": "Sec11.p2",
+    "sectionTitle": "Discussion",
+    "method": "text-search"
+  },
+  "pettersen2016.h.aim": {
+    "para": "Sec1.p4",
+    "sectionTitle": "Background",
+    "method": "text-search"
+  },
+  "pettersen2016.o.sampling": {
+    "para": "Sec3.p2",
+    "sectionTitle": "Study area and sampling",
+    "method": "text-search"
+  },
+  "pettersen2016.o.baseline": {
+    "para": "Sec3.p2",
+    "sectionTitle": "Study area and sampling",
+    "method": "text-search"
+  },
+  "pettersen2016.o.prevalence": {
+    "para": "Sec6.p0",
+    "sectionTitle": "Statistical analyses",
+    "method": "text-search"
+  },
+  "pettersen2016.o.rarefaction": {
+    "para": "Sec6.p1",
+    "sectionTitle": "Statistical analyses",
+    "method": "text-search"
+  },
+  "pettersen2016.o.glm": {
+    "para": "Sec6.p2",
+    "sectionTitle": "Statistical analyses",
+    "method": "text-search"
+  },
+  "pettersen2016.o.heterozygosity": {
+    "para": "Sec5.p0",
+    "sectionTitle": "Genetic diversity in the minnow hosts",
+    "method": "text-search"
+  },
+  "pettersen2016.c.translocation": {
+    "para": "Sec1.p1",
+    "sectionTitle": "Background",
+    "method": "text-search"
+  },
+  "pettersen2016.c.altitude": {
+    "para": "Sec3.p0",
+    "sectionTitle": "Study area and sampling",
+    "method": "text-search"
+  },
+  "pettersen2016.c.temperature": {
+    "para": "Sec3.p1",
+    "sectionTitle": "Study area and sampling",
+    "method": "text-search"
+  },
+  "pettersen2016.c.hostspecific": {
+    "para": "Sec11.p1",
+    "sectionTitle": "Discussion",
+    "method": "text-search"
+  },
+  "pettersen2016.c.sources": {
+    "para": "Sec3.p2",
+    "sectionTitle": "Study area and sampling",
+    "method": "text-search"
+  },
+  "pettersen2016.c.bottleneck": {
+    "para": "Sec9.p0",
+    "sectionTitle": "Genetic variation and demographic tests in minnow populations",
+    "method": "text-search"
+  },
+  "pettersen2016.e.species": {
+    "para": "Sec8.p0",
+    "sectionTitle": "",
+    "method": "text-search"
+  },
+  "pettersen2016.e.richness": {
+    "para": "Sec10.p1",
+    "sectionTitle": "Gyrodactylus species diversity and prevalence",
+    "method": "text-search"
+  },
+  "pettersen2016.e.prevalence": {
+    "para": "Sec10.p0",
+    "sectionTitle": "Gyrodactylus species diversity and prevalence",
+    "method": "text-search"
+  },
+  "pettersen2016.e.abundance": {
+    "para": "Sec10.p2",
+    "sectionTitle": "Gyrodactylus species diversity and prevalence",
+    "method": "text-search"
+  },
+  "pettersen2016.e.conclusion": {
+    "para": "Sec13.p0",
+    "sectionTitle": "Conclusions",
+    "method": "text-search"
+  }
+}
