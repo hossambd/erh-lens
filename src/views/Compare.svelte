@@ -2,12 +2,14 @@
   import { studies, FACETS } from '../lib/data';
   import type { Facet, Item } from '../lib/types';
   import { STUDY_COLOR, VERDICT_TONE, expertTone, STANCES, STANCE_LABEL, STANCE_TONE } from '../lib/format';
-  import { route } from '../lib/router.svelte';
+  import { route, go } from '../lib/router.svelte';
   import { VERDICT_LABEL } from '../lib/lens';
   import { normalize } from '../lib/textmatch';
   import ItemCard from '../components/ItemCard.svelte';
   import StudyChip from '../components/StudyChip.svelte';
   import FacetBadge from '../components/FacetBadge.svelte';
+  import PaperMap from '../components/PaperMap.svelte';
+  import { matches } from '../lib/papermap';
 
   /** Display order of aspects inside a facet, so that like sits next to like. */
   const ASPECT_ORDER = [
@@ -17,13 +19,24 @@
     'result', 'cited', 'verdict',
   ];
 
+  /** Two arrangements of the same statements: by facet (the grid), or by place in each paper: #/compare/map */
+  const layout = $derived(route.param === 'map' ? 'map' : 'grid');
+
   /** One facet can be opened on its own from the URL: #/compare/E */
-  const only = (['H', 'O', 'C', 'E'] as Facet[]).find((f) => f === route.param);
-  let shown = $state<Record<Facet, boolean>>({ H: !only || only === 'H', O: !only || only === 'O', C: !only || only === 'C', E: !only || only === 'E' });
+  const FACET_KEYS: Facet[] = ['H', 'O', 'C', 'E'];
+  const all = (on: boolean) => ({ H: on, O: on, C: on, E: on }) as Record<Facet, boolean>;
+  let shown = $state(all(true));
+  let lastParam = '';
   $effect(() => {
-    const f = (['H', 'O', 'C', 'E'] as Facet[]).find((x) => x === route.param);
-    if (f) shown = { H: f === 'H', O: f === 'O', C: f === 'C', E: f === 'E' };
+    const param = route.param;
+    const facet = FACET_KEYS.find((f) => f === param);
+    if (facet) shown = { ...all(false), [facet]: true };
+    else if (FACET_KEYS.some((f) => f === lastParam)) shown = all(true); // back from one facet to the whole grid
+    lastParam = param;
   });
+
+  /** Height of the sticky row of study headers, so that the facet rail can stick just below it. */
+  let headHeight = $state(110);
 
   /** How each study's evidence statements stand to the hypothesis: the task's question for E. */
   const tallies = studies.map((s) =>
@@ -38,7 +51,7 @@
   function cell(studyIdx: number, facet: Facet): Item[] {
     return studies[studyIdx].items
       .filter((i) => i.facet === facet)
-      .filter((i) => !q || normalize(`${i.label} ${i.summary} ${i.quote} ${i.aspect}`).includes(q))
+      .filter((i) => matches(i, q))
       .sort((a, b) => ASPECT_ORDER.indexOf(a.aspect) - ASPECT_ORDER.indexOf(b.aspect));
   }
 
@@ -54,15 +67,27 @@
 
 <div class="wrap page-head">
   <p class="eyebrow">Hypothesis · Operationalization · Context · Evidence</p>
-  <h1>The three studies, facet by facet</h1>
-  <p class="lead">
-    Each card is one statement drawn from a paper and bound to the passage that supports it. Hover a card to light up
-    its counterparts in the other two studies; click it to open the source, highlighted on the page. Evidence cards
-    also say whether the finding supports the hypothesis, contradicts it, or is neutral.
-  </p>
+  {#if layout === 'grid'}
+    <h1>The three studies, facet by facet</h1>
+    <p class="lead">
+      Each card is one statement drawn from a paper and bound to the passage that supports it. Hover a card to light up
+      its counterparts in the other two studies; click it to open the source, highlighted on the page. Evidence cards
+      also say whether the finding supports the hypothesis, contradicts it, or is neutral.
+    </p>
+  {:else}
+    <h1>The three papers, section by section</h1>
+    <p class="lead">
+      The same statements, placed where they sit in each paper. Click one to open its passage. Click a table or figure
+      to open it on its page.
+    </p>
+  {/if}
 </div>
 
 <div class="wrap controls">
+  <div class="seg" role="group" aria-label="Arrangement">
+    <button aria-pressed={layout === 'grid'} onclick={() => go('compare')}>By facet</button>
+    <button aria-pressed={layout === 'map'} onclick={() => go('compare', 'map')}>By place in the paper</button>
+  </div>
   <div class="seg" role="group" aria-label="Facets shown">
     {#each FACETS as f (f.key)}
       <button aria-pressed={shown[f.key]} onclick={() => (shown[f.key] = !shown[f.key])}>
@@ -70,20 +95,25 @@
       </button>
     {/each}
   </div>
-  <div class="seg" role="group" aria-label="Card text">
-    <button aria-pressed={mode === 'summary'} onclick={() => (mode = 'summary')}>Plain reading</button>
-    <button aria-pressed={mode === 'quote'} onclick={() => (mode = 'quote')}>Verbatim quotes</button>
-  </div>
+  {#if layout === 'grid'}
+    <div class="seg" role="group" aria-label="Card text">
+      <button aria-pressed={mode === 'summary'} onclick={() => (mode = 'summary')}>Plain reading</button>
+      <button aria-pressed={mode === 'quote'} onclick={() => (mode = 'quote')}>Verbatim quotes</button>
+    </div>
+  {/if}
   <label class="search">
     <span class="visually-hidden">Filter statements</span>
     <input type="search" placeholder="Filter, e.g. prevalence, host length, Table 2" bind:value={query} />
   </label>
-  <span class="tiny muted count">{total} statements</span>
+  <span class="tiny muted count">{total} {total === 1 ? 'statement' : 'statements'}</span>
 </div>
 
 <div class="wrap grid-wrap">
-  <div class="grid" role="table" aria-label="H-O-C-E comparison of three studies">
-    <div class="row head" role="row">
+  {#if layout === 'map'}
+    <PaperMap {shown} query={q} />
+  {:else}
+  <div class="grid" role="table" aria-label="H-O-C-E comparison of three studies" style:--head="{headHeight}px">
+    <div class="row head" role="row" bind:clientHeight={headHeight}>
       <div class="rail" role="columnheader"><span class="tiny muted">Facet</span></div>
       {#each studies as s (s.id)}
         <div class="colhead" role="columnheader" style:--c={STUDY_COLOR[s.id]}>
@@ -107,6 +137,7 @@
           </div>
           {#each studies as s, k (s.id)}
             <div class="cell" role="cell">
+              <span class="cellstudy"><StudyChip study={s} /></span>
               {#if f.key === 'E' && !q}
                 <div class="tally" aria-label="Evidence statements by stance">
                   <span class="tbar" aria-hidden="true">
@@ -135,6 +166,7 @@
       {/if}
     {/each}
   </div>
+  {/if}
 </div>
 
 <style>
@@ -161,17 +193,6 @@
   }
   .count {
     margin-left: auto;
-  }
-  @media (max-width: 1040px) {
-    .grid-wrap {
-      overflow-x: auto;
-    }
-    .row.head {
-      position: static;
-    }
-    .rail {
-      position: static;
-    }
   }
   .grid {
     min-width: 980px;
@@ -214,7 +235,7 @@
     align-content: start;
     gap: 8px;
     position: sticky;
-    top: 150px;
+    top: calc(60px + var(--head, 110px) + 14px);
     align-self: start;
   }
   .fname {
@@ -228,6 +249,48 @@
     display: grid;
     gap: 10px;
     align-content: start;
+  }
+  .cellstudy {
+    display: none;
+  }
+  /* Between a phone and a laptop the grid keeps its three columns and scrolls sideways. */
+  @media (max-width: 1100px) {
+    .grid-wrap {
+      overflow-x: auto;
+    }
+    .row.head {
+      position: static;
+    }
+    .rail {
+      position: static;
+    }
+  }
+  /* On a phone the studies stack: one facet, then each study's statements under its name. */
+  @media (max-width: 860px) {
+    .grid {
+      min-width: 0;
+    }
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+    .row.head .rail {
+      display: none;
+    }
+    .rail {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      column-gap: 10px;
+      padding-top: 6px;
+    }
+    .fq {
+      grid-column: 1 / -1;
+    }
+    .cellstudy {
+      display: block;
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--line);
+    }
   }
   .empty {
     padding: 12px;

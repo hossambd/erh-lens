@@ -49,7 +49,8 @@
 
 <figure>
   <figcaption class="small">{title}</figcaption>
-  <svg viewBox="0 0 {W} {H}" role="img" aria-label={title}>
+  <div class="scroll">
+  <svg viewBox="0 0 {W} {H}" role="img" aria-label="{title}. {groups.map((g) => `${g.label}, mean ${format(mean(g))} across ${g.points.length} populations`).join('. ')}.">
     {#each ticks as t (t)}
       <line x1={x(t)} x2={x(t)} y1={top - 8} y2={H - 22} class="grid" />
       <text x={x(t)} y={H - 6} class="tick">{format(t)}</text>
@@ -83,6 +84,7 @@
       {/if}
     {/each}
   </svg>
+  </div>
   <p class="tiny muted legend">Tall tick = {meanLabel}. Dot size reflects the number of hosts sampled.</p>
 </figure>
 
@@ -95,8 +97,12 @@
   figcaption {
     font-weight: 620;
   }
+  .scroll {
+    overflow-x: auto;
+  }
   svg {
     width: 100%;
+    min-width: 460px;
     height: auto;
     overflow: visible;
     font-family: var(--sans);

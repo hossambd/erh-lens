@@ -72,9 +72,11 @@ function explain(enemy: Verdict, matched: LensJudgement['matched'], v: LensVaria
     case 'not-supported':
       return v.rule.requireAbsent
         ? `Enemies are reduced or unchanged, but never absent, in ${n === 1 ? 'the relevant result' : `all ${n} relevant results`}.`
-        : `None of the ${n} relevant results ${what.replace('shows', 'show')}.`;
+        : n === 1
+          ? `The one relevant result does not ${what.replace('shows', 'show')}.`
+          : `None of the ${n} relevant results ${what.replace('shows', 'show')}.`;
     case 'mixed':
-      return `${k} of ${n} relevant results ${what.replace('shows', 'show')}; the verdict depends on which result you privilege.`;
+      return `${k} of ${n} relevant results ${k === 1 ? what : what.replace('shows', 'show')}, so the verdict depends on which result you privilege.`;
     default:
       return '';
   }

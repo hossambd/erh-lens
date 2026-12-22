@@ -5,7 +5,7 @@
   const NAMES = { H: 'Hypothesis', O: 'Operationalization', C: 'Context', E: 'Evidence' };
 </script>
 
-<span class="badge f-{facet}" style:--s="{size}px" title={NAMES[facet]} aria-label={NAMES[facet]}>{facet}</span>
+<span class="badge f-{facet}" style:--s="{size}px" role="img" title={NAMES[facet]} aria-label={NAMES[facet]}>{facet}</span>
 
 <style>
   .badge {

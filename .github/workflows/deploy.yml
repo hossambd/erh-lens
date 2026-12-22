@@ -12,7 +12,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -40,6 +40,10 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
+      - name: Browser test of the built site
+        run: npm run smoke
+        env:
+          BROWSER_CHANNEL: chrome
 
       - uses: actions/upload-pages-artifact@v3
         with:

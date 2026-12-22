@@ -23,7 +23,9 @@
 </script>
 
 <figure>
-  <svg viewBox="0 0 {W} {H}" role="img" aria-label="Parasite species per host fish: native range, retained in England and Wales, and all recorded there">
+  <div class="split">
+  <div class="scroll">
+  <svg viewBox="0 0 {W} {H}" role="group" aria-label="Parasite species per host fish: native range, retained in England and Wales, and all recorded there">
     <g class="legend">
       <circle cx={L} cy="14" r="6" fill="var(--surface)" stroke={c} stroke-width="1.8" />
       <text x={L + 12} y="18">native-range fauna</text>
@@ -54,10 +56,22 @@
       </a>
     {/each}
   </svg>
-  <p class="totals small">
-    <strong>{totals.retained} of {totals.native}</strong> native-range parasite species ({((totals.retained / totals.native) * 100).toFixed(1)}%) were
-    found in Great Britain, yet the fishes carried <strong>{totals.all}</strong> parasite species there, most of them acquired locally.
-  </p>
+  </div>
+  <div class="stats">
+    <a class="stat" href={href(route.view, route.param, 'sheath2015.e.retained')}>
+      <span class="big serif">{((totals.retained / totals.native) * 100).toFixed(1)}%</span>
+      <span class="small">of the native-range parasite species were found in Great Britain, {totals.retained} of {totals.native}.</span>
+    </a>
+    <a class="stat" href={href(route.view, route.param, 'sheath2015.e.acquired')}>
+      <span class="big serif">+{totals.all - totals.retained}</span>
+      <span class="small">other parasite species were recorded there, for {totals.all} in all. Computed here from Tables 1 and 2.</span>
+    </a>
+    <a class="stat" href={href(route.view, route.param, 'sheath2015.e.total')}>
+      <span class="big serif">=</span>
+      <span class="small">Per population, and corrected for study effort, the paper finds similar parasite numbers in both ranges.</span>
+    </a>
+  </div>
+  </div>
 </figure>
 
 <style>
@@ -66,9 +80,24 @@
     display: grid;
     gap: 8px;
   }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(220px, 1fr);
+    gap: 12px 36px;
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .split {
+      grid-template-columns: 1fr;
+    }
+  }
+  .scroll {
+    overflow-x: auto;
+    min-width: 0;
+  }
   svg {
     width: 100%;
-    max-width: 780px;
+    min-width: 500px;
     height: auto;
     font-family: var(--sans);
     overflow: visible;
@@ -101,7 +130,29 @@
     font-size: 11.5px;
     fill: var(--ink-3);
   }
-  .totals {
+  .stats {
+    display: grid;
+    gap: 6px;
+  }
+  .stat {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 14px;
+    align-items: center;
+    padding: 12px 12px 12px 14px;
+    border-radius: 12px;
+    text-decoration: none;
     color: var(--ink-2);
+    transition: background 0.15s var(--ease);
+  }
+  .stat:hover {
+    background: var(--bg-2);
+  }
+  .big {
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--sheath);
+    font-variant-numeric: tabular-nums;
   }
 </style>

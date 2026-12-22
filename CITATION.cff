@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite it as below, together with the three studies it draws on."
+title: "ERH Lens: an interactive H-O-C-E comparison of the enemy release hypothesis in three freshwater studies"
+type: software
+authors:
+  - family-names: Boudraa
+    given-names: Hossam
+repository-code: "https://github.com/hossambd/erh-lens"
+url: "https://hossambd.github.io/erh-lens/"
+license: MIT
+date-released: "2026-12-22"
+keywords:
+  - enemy release hypothesis
+  - invasion biology
+  - freshwater ecology
+  - hypothesis comparison
+  - provenance

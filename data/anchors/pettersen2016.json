@@ -70,8 +70,8 @@
     "method": "text-search"
   },
   "pettersen2016.c.hostspecific": {
-    "para": "Sec11.p1",
-    "sectionTitle": "Discussion",
+    "para": "Sec1.p1",
+    "sectionTitle": "Background",
     "method": "text-search"
   },
   "pettersen2016.c.sources": {

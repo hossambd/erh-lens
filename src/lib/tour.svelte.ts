@@ -1,10 +1,11 @@
 /**
- * The guided tour: seven stops that walk through the app's argument.
+ * The guided tour: a short walk through the app's argument.
  * Each stop is just a URL, so the tour drives the same views a reader would
  * open by hand, and any stop can be linked to.
  */
 import { studies } from './data';
 import { pairSummaries } from './differences';
+import { floatRefs } from './papermap';
 import { href } from './router.svelte';
 
 export interface TourStop {
@@ -17,6 +18,8 @@ export interface TourStop {
 
 const [sheathVsPettersen] = pairSummaries(studies);
 const n = sheathVsPettersen.counts;
+const statements = studies.flatMap((s) => s.items);
+const citing = statements.filter((i) => floatRefs(i).length).length;
 
 export const STOPS: TourStop[] = [
   {
@@ -34,8 +37,14 @@ export const STOPS: TourStop[] = [
   {
     hash: href('compare', 'E', 'sheath2015.e.retained'),
     title: 'Every statement opens on its page',
-    body: 'This is Sheath’s key result, highlighted where it is printed. All 64 statements open this way, and a script checks every quote against its source.',
+    body: `This is Sheath’s key result, highlighted where it is printed. All ${statements.length} statements open this way, and a script checks every quote against its source.`,
     hint: 'Press ← or → to move between passages.',
+  },
+  {
+    hash: href('compare', 'map'),
+    title: 'Where each statement sits in its paper',
+    body: `The same statements, arranged by section. Most wordings of the hypothesis sit in abstracts and introductions, but Pettersen reword theirs in the discussion. ${citing} statements rest on a table or figure.`,
+    hint: 'Click a table or figure to open it on its page.',
   },
   {
     hash: href('lens', 'Q124288505'),
@@ -65,15 +74,29 @@ export const STOPS: TourStop[] = [
 
 export const tour = $state({ active: false, stop: 0 });
 
-function show(i: number) {
+function show(i: number, replace = false) {
   tour.stop = i;
-  location.hash = STOPS[i].hash;
+  if (replace) location.replace(STOPS[i].hash);
+  else location.hash = STOPS[i].hash;
 }
 
-export function startTour() {
+/**
+ * Start at the first stop. A tour started from a ?tour=1 link replaces that
+ * history entry, so that Back leaves the app and does not start the tour again.
+ */
+export function startTour(fromLink = false) {
   tour.active = true;
-  show(0);
+  show(0, fromLink);
   window.scrollTo({ top: 0 });
+}
+
+// Keep the card in step with the page when the reader uses Back or Forward during the tour.
+if (typeof window !== 'undefined') {
+  window.addEventListener('hashchange', () => {
+    if (!tour.active) return;
+    const i = STOPS.findIndex((s) => s.hash === location.hash);
+    if (i >= 0) tour.stop = i;
+  });
 }
 
 export function nextStop() {

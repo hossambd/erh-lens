@@ -152,6 +152,7 @@
       {#each studies as s (s.id)}
         {@const j = judge(s, v)}
         <i class="dot {VERDICT_TONE[j.enemy]}" title="{s.label}: {VERDICT_LABEL[j.enemy]}"></i>
+        <span class="visually-hidden">{s.label} {VERDICT_LABEL[j.enemy].toLowerCase()}.</span>
       {/each}
       <span class="code tiny muted">{v.qid}</span>
     </span>
@@ -176,6 +177,7 @@
     margin-top: 12px;
   }
   .opt {
+    position: relative; /* keeps the hidden verdict labels inside the scrolling row on a phone */
     display: grid;
     gap: 5px;
     padding: 11px 13px;
@@ -204,12 +206,27 @@
   .omini .code {
     margin-left: auto;
   }
+  /* Full, half, empty and dash: the mark reads without its colour. */
   .dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--tone);
     --tone: var(--na);
+    box-sizing: border-box;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.6px solid var(--tone);
+    background: var(--tone);
+  }
+  .dot.mixed {
+    background: linear-gradient(90deg, var(--tone) 50%, transparent 50%);
+  }
+  .dot.no {
+    background: transparent;
+  }
+  .dot.na {
+    height: 0;
+    border-width: 1.6px 0 0;
+    border-radius: 0;
+    background: transparent;
   }
   .ok {
     --tone: var(--ok);

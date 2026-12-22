@@ -38,7 +38,7 @@
     "region": "China (native) vs Poland, Italy and Spain (invaded)",
     "design": "Biogeographical comparison with the authors' own sampling in both ranges"
   },
-  "headline": "Asian bivalves in Europe carry a third of their native parasite load, and European Asian clams carry none at all.",
+  "headline": "In Europe the Chinese pond mussel carries half the parasite taxa and a third of the summed prevalence it has in China, and the Asian clam carries no parasites at all.",
   "verdict": {
     "authors": "supported",
     "authorsText": "supports “one aspect of the enemy release hypothesis”",
@@ -64,7 +64,7 @@
       "code": [
         "all"
       ],
-      "text": "Every parasite taxon found by dissection, from ciliates to leeches.",
+      "text": "All parasite taxa found in the hosts, with no split by origin or specificity.",
       "items": [
         "deng2025.o.indicators"
       ]
@@ -94,16 +94,17 @@
         "summed-prevalence",
         "taxa-per-host"
       ],
-      "text": "Standardized taxon richness, sum of prevalences, and taxa per host.",
+      "text": "Standardized taxon richness, sum of prevalences and taxa per host.",
       "items": [
-        "deng2025.o.indicators"
+        "deng2025.o.indicators",
+        "deng2025.o.bootstrap"
       ]
     },
     "baseline": {
       "code": [
         "own-sampling"
       ],
-      "text": "Both ranges sampled by the authors' group; part of the European data from their earlier studies.",
+      "text": "Both ranges sampled by the authors' group. Most European data come from their earlier studies.",
       "items": [
         "deng2025.o.china",
         "deng2025.o.europe"
@@ -144,7 +145,7 @@
       ],
       "text": "Two freshwater bivalves.",
       "items": [
-        "deng2025.c.sites"
+        "deng2025.o.design"
       ]
     },
     "region": {
@@ -154,7 +155,9 @@
       ],
       "text": "China vs Poland, Italy and Spain.",
       "items": [
-        "deng2025.c.sites"
+        "deng2025.o.design",
+        "deng2025.c.sites",
+        "deng2025.o.europe"
       ]
     },
     "introduction": {
@@ -170,9 +173,9 @@
       "code": [
         "mixed"
       ],
-      "text": "Mixed, including multi-host trematodes and bitterling larvae.",
+      "text": "Mixed. All parasite taxa are pooled, whatever their life cycle.",
       "items": [
-        "deng2025.e.lost"
+        "deng2025.o.indicators"
       ]
     },
     "habitat": {
@@ -181,7 +184,8 @@
       ],
       "text": "Lakes, rivers, ponds and canals.",
       "items": [
-        "deng2025.c.sites"
+        "deng2025.c.sites",
+        "deng2025.o.europe"
       ]
     }
   },
@@ -193,7 +197,7 @@
       "enemySet": "all",
       "direction": "lower",
       "host": "S. woodiana",
-      "text": "Standardized parasite taxon richness 2.1× higher in the native range.",
+      "text": "Standardized parasite taxon richness 2.1 times as high in the native range.",
       "evidence": [
         "deng2025.e.numbers"
       ]
@@ -205,7 +209,7 @@
       "enemySet": "all",
       "direction": "lower",
       "host": "S. woodiana",
-      "text": "Summed prevalence 3.0× higher in the native range.",
+      "text": "Summed prevalence 3.0 times as high in the native range.",
       "evidence": [
         "deng2025.e.numbers",
         "deng2025.e.table2"
@@ -254,7 +258,7 @@
       "facet": "H",
       "aspect": "definition",
       "label": "ERH, citing the 2024 definition",
-      "summary": "Adopts Heger et al. 2024: reduced enemy pressure contributes to invasion success.",
+      "summary": "Follows Heger et al. 2024, where reduced enemy pressure contributes to invasion success.",
       "quote": "It proposed that when a species is introduced to a new environment, it may encounter reduced pressure from enemies which contributes to invasion success (Heger et al. 2024).",
       "anchor": {
         "section": "Introduction",
@@ -266,7 +270,7 @@
       "facet": "H",
       "aspect": "critique",
       "label": "Which part is tested",
-      "summary": "The authors single out parasite loss as the “fundamental aspect” and test only that.",
+      "summary": "The authors call parasite loss the “fundamental aspect” of ERH and note that it is untested for freshwater bivalves in Europe.",
       "quote": "Thus, the fundamental aspect of ERH – parasite loss as a result of invasion – remains untested for freshwater bivalves in Europe.",
       "anchor": {
         "section": "Introduction",
@@ -376,7 +380,7 @@
       "facet": "C",
       "aspect": "introduction",
       "label": "Time since introduction",
-      "summary": "Both species have been established in Europe for 40 to 50 years.",
+      "summary": "Both species are native to Asia and became established in Europe in the 1970s and 1980s.",
       "quote": "Corbicula fluminea and S. woodiana are both native to Asia and established in Europe during the 1970s–1980s",
       "anchor": {
         "section": "Introduction",
@@ -388,7 +392,7 @@
       "facet": "C",
       "aspect": "setting",
       "label": "Known source region",
-      "summary": "European S. woodiana trace back to the Yangtze basin, where the native samples were taken.",
+      "summary": "All European S. woodiana trace back to the Yangtze River basin in China.",
       "quote": "all European S. woodiana originate from the Yangtze River basin, China",
       "anchor": {
         "section": "Introduction",
@@ -425,7 +429,7 @@
       "facet": "E",
       "aspect": "result",
       "label": "Lower pressure on S. woodiana in Europe",
-      "summary": "Native populations carry 2.1× the parasite taxa and 3.0× the summed prevalence.",
+      "summary": "In the native range, standardized parasite taxon richness was 2.1 times as high and summed prevalence 3.0 times as high.",
       "quote": "For S. woodiana, the average sample-size-standardized population-specific parasite taxon richness was 2.1 times as high, and sum of prevalence was 3.0 times as high in the native range (3 populations, 81 individuals studied) as in the invaded range (6 populations, 210 individuals studied).",
       "anchor": {
         "section": "Abstract",
@@ -465,7 +469,7 @@
       "facet": "E",
       "aspect": "result",
       "label": "Per-population prevalences",
-      "summary": "Table 2 lists each population's parasite taxa and summed prevalence; the native mean is 3.0× the invaded mean.",
+      "summary": "Table 2 lists each population's parasite taxa and summed prevalence. The native mean is 3.0 times the invaded mean.",
       "quote": "Table 2. Sinanodonta woodiana. Prevalences of infection (%) of the parasites",
       "anchor": {
         "section": "Results",
@@ -493,7 +497,7 @@
       "facet": "E",
       "aspect": "verdict",
       "label": "Authors' verdict",
-      "summary": "Supports one aspect, reduced parasite load; the link to invasion success is stated as possible, not tested.",
+      "summary": "Supports one aspect, reduced parasite load. The link to invasion success is stated as possible, not tested.",
       "quote": "Together, these results support one aspect of the enemy release hypothesis: invasive bivalves experience reduced parasite loads as a result of invasion, which may contribute to their success, given the costs typically imposed by parasitism.",
       "anchor": {
         "section": "Abstract",
@@ -503,7 +507,7 @@
   ],
   "evidenceData": {
     "kind": "populations-prevalence-sum",
-    "caption": "Summed prevalence (%) of all parasite taxa in each S. woodiana population, read from Table 2. European C. fluminea: 0 in all 7 populations.",
+    "caption": "Summed prevalence (%) of all parasite taxa in each S. woodiana population, read from Table 2. European C. fluminea had 0 in all 7 populations.",
     "source": [
       "deng2025.e.table2",
       "deng2025.e.cfluminea"

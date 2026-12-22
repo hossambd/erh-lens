@@ -24,6 +24,17 @@ export interface Anchor {
   score?: number;
 }
 
+/**
+ * A table or figure of a paper, located by the pipeline from its caption:
+ * a page and a caption box for a PDF, or an HTML anchor and the caption text for a full-text copy.
+ */
+export interface PaperFloat {
+  pdfPage?: number;
+  boxes?: Box[];
+  id?: string;
+  caption?: string;
+}
+
 /** One H, O, C or E statement, bound to the verbatim passage that supports it. */
 export interface Item {
   id: string;

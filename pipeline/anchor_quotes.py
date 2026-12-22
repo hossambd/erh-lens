@@ -15,6 +15,10 @@ For each study:
 
 A quote that cannot be found fails the run, as does a quote found on a page
 other than the one curated in the study file.
+
+Tables and figures are located too, by their captions, and written to
+data/floats/*.json. A statement that cites a table or figure the source does
+not contain fails the run.
 """
 
 from __future__ import annotations
@@ -28,6 +32,10 @@ from common import DATA, PUBLIC, load_studies, norm, write_json
 
 NUMBER = re.compile(r"\d+(?:\.\d+)?")
 OCR_MIN_SCORE = 0.94
+# A caption opens a line with "Table 2", "Fig. 2" or "Figure 2." followed by a space or a full stop.
+# A reference in running text ("Fig. 1a) but ...", "Table 1). The ...") does not match.
+CAPTION = re.compile(r"^(Table|Fig\.?|Figure)\s*(\d+)[.\s]")
+FLOAT_REF = re.compile(r"^(Table|Fig\.?|Figure)\s*(\d+)")
 
 
 def pdf_word_index(pdf_path):
@@ -150,6 +158,52 @@ def anchor_fulltext(study, problems):
     return anchors
 
 
+def float_key(match):
+    """Canonical name of a table or figure: 'Table 2' or 'Fig. 2' (a panel letter, as in 'Fig. 1a', is dropped)."""
+    return f"{'Table' if match.group(1) == 'Table' else 'Fig.'} {match.group(2)}"
+
+
+def locate_floats(pages):
+    """Find each table and figure of a PDF by the first line of its caption."""
+    floats = {}
+    for pi, page in enumerate(pages):
+        lines = {}
+        for x0, y0, x1, y1, text, block, line, _ in page["words"]:
+            lines.setdefault((block, line), []).append((x0, y0, x1, y1, text))
+        for words in lines.values():
+            m = CAPTION.match(" ".join(w[4] for w in words) + " ")
+            if not m or float_key(m) in floats:
+                continue
+            pad = page["w"] * 0.0025
+            floats[float_key(m)] = {"pdfPage": pi + 1, "boxes": [{
+                "x0": round((min(w[0] for w in words) - pad) / page["w"], 4),
+                "y0": round((min(w[1] for w in words) - pad) / page["h"], 4),
+                "x1": round((max(w[2] for w in words) + pad) / page["w"], 4),
+                "y1": round((max(w[3] for w in words) + pad) / page["h"], 4),
+            }]}
+    return floats
+
+
+def fulltext_floats(study):
+    ft = json.loads((DATA / "fulltext" / f"{study['openCopy']['fulltext']}.json").read_text(encoding="utf-8"))
+    return {float_key(FLOAT_REF.match(f["label"])): {"id": f["id"], "caption": f["caption"]} for f in ft["floats"]}
+
+
+def check_float_refs(study, floats, problems):
+    """Every table or figure a statement cites must exist in its source. Returns the number of references."""
+    refs = 0
+    for item in study["items"]:
+        for field in ("table", "figure"):
+            ref = item["anchor"].get(field)
+            if not ref:
+                continue
+            refs += 1
+            m = FLOAT_REF.match(ref)
+            if not m or float_key(m) not in floats:
+                problems.append(f"{item['id']}: cites {ref}, which was not found in the source")
+    return refs
+
+
 def check_numbers(study, problems):
     """Every number in a result statement must appear in its evidence quotes or be declared as derived."""
     quotes = {i["id"]: i["quote"] for i in study["items"]}
@@ -187,26 +241,34 @@ def main(check_only: bool) -> int:
         copy = study["openCopy"]
         if copy["kind"] == "fulltext":
             anchors, how = anchor_fulltext(study, problems), "full-text paragraph"
+            floats = fulltext_floats(study)
         elif copy.get("ocr"):
             anchors = anchor_ocr(study, problems)
             auto = [a for a in anchors.values() if a["method"] == "ocr-search"]
             exact = sum(a["score"] == 1 for a in auto)
             how = f"OCR text layer of the scanned PDF ({exact} exact, {len(auto) - exact} within OCR tolerance)"
+            floats = locate_floats(ocr_word_index(copy["ocr"]))
             check_table_rows(study, problems, summary_extra)
         else:
             anchors, how = anchor_pdf(study, problems), "PDF text layer"
+            floats = locate_floats(pdf_word_index(PUBLIC / copy["pdf"]))
         check_numbers(study, problems)
+        refs = check_float_refs(study, floats, problems)
         summary.append(f"  {study['id']:<15} {len(anchors):>2}/{len(study['items'])} quotes anchored via {how}")
+        summary_extra.append(f"  {study['id']:<15} {len(floats)} tables and figures located by caption; "
+                             f"all {refs} references to them resolve")
         if not check_only:
             write_json(DATA / "anchors" / f"{study['id']}.json", anchors)
+            write_json(DATA / "floats" / f"{study['id']}.json", floats)
 
     print("Quote anchoring" + (" (check only)" if check_only else ""))
-    print("\n".join(summary + summary_extra))
+    print("\n".join(summary + sorted(summary_extra, key=lambda line: "transcribed" in line)))
     if problems:
         print(f"\n{len(problems)} problem(s):")
         print("\n".join(f"  - {p}" for p in problems))
         return 1
-    print("\nAll quotes found verbatim (normalized) in their sources; all result numbers grounded.")
+    print("\nAll quotes found verbatim (normalized) in their sources; all result numbers grounded;"
+          "\nall table and figure references resolve.")
     return 0
 
 

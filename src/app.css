@@ -9,19 +9,20 @@
   --surface-2: #fbfaf7;
   --ink: #1b1a17;
   --ink-2: #4f4a43;
-  --ink-3: #857e74;
+  --ink-3: #6e675f;
   --line: #e6e1d7;
   --line-2: #d6cfc2;
   --focus: #1b1a17;
 
+  /* Text colours keep a contrast of at least 4.5 to 1 on the page and card backgrounds. */
   --sheath: #2f63d6;
   --pettersen: #8a3fd1;
-  --deng: #0b8475;
+  --deng: #0a7a6c;
 
-  --ok: #2f8a4c;
-  --mixed: #c27a0e;
-  --no: #c2412d;
-  --na: #9a948a;
+  --ok: #287640;
+  --mixed: #975f0b;
+  --no: #b83d2a;
+  --na: #706b64;
 
   --kind-meaning: #1b1a17;
   --kind-measurement: #7a746a;
@@ -195,9 +196,6 @@ p {
   border-radius: var(--r);
   box-shadow: var(--shadow-sm);
 }
-.card-pad {
-  padding: 20px;
-}
 
 /* ---------- Controls ---------- */
 .btn {
@@ -314,12 +312,41 @@ p {
   font-size: 12px;
   letter-spacing: 0.02em;
 }
-mark,
-.mark {
+mark {
   background: linear-gradient(transparent 8%, var(--mark) 8%, var(--mark) 92%, transparent 92%);
   color: inherit;
   padding: 0 1px;
   border-radius: 2px;
+}
+
+/* ---------- Dark panels inside a light page (the tour card, the puzzle) ---------- */
+.on-dark {
+  --focus: #f2efe8;
+  --ink-3: #a7a096;
+  --line: #3a3732;
+  --bg-2: #2a2824;
+  --surface: #1b1a17;
+  --sheath: #6f97f0;
+  --pettersen: #b37cec;
+  --deng: #2fb4a2;
+  --ok: #55b273;
+  --mixed: #e0a33c;
+  --no: #e66a55;
+}
+
+/* ---------- Touch ---------- */
+@media (pointer: coarse) {
+  .btn,
+  .seg button {
+    min-height: 42px;
+  }
+  a.tag {
+    min-height: 32px;
+    padding-inline: 10px;
+  }
+  input[type='search'] {
+    font-size: 16px !important; /* below 16 px, iOS zooms the page when the field takes focus */
+  }
 }
 
 /* ---------- Motion ---------- */

@@ -17,9 +17,11 @@ const SHOTS = [
   { name: '08-sheet', hash: '#/sheet', full: true },
   { name: '09-mobile', hash: '#/lens/Q124288505', mobile: true },
   { name: '10-dark', hash: '#/overview', dark: true },
-  { name: '11-tour', hash: '#/overview?tour=1', tourStops: 4 },
+  { name: '11-tour', hash: '#/overview?tour=1', tourStops: 5 },
   { name: '12-evidence-stance', hash: '#/compare/E' },
   { name: '13-source-scanned', hash: '#/compare/E?item=deng2025.e.table2' },
+  { name: '14-paper-map', hash: '#/compare/map', full: true },
+  { name: '15-table-open', hash: '#/compare/map?item=sheath2015.e.retained&float=Table+1' },
 ];
 
 const server = await preview({ preview: { port: 4329, strictPort: true }, logLevel: 'silent' });

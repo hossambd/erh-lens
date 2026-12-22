@@ -1,6 +1,6 @@
 <script lang="ts">
   import { route, href, type View } from '../lib/router.svelte';
-  import { startTour, tour } from '../lib/tour.svelte';
+  import { startTour } from '../lib/tour.svelte';
 
   const NAV: { view: View; label: string }[] = [
     { view: 'overview', label: 'Overview' },
@@ -11,6 +11,13 @@
     { view: 'sheet', label: 'Expert sheet' },
     { view: 'about', label: 'Method' },
   ];
+
+  // On a narrow screen the links scroll sideways: keep the current one in view.
+  let nav: HTMLElement | undefined = $state();
+  $effect(() => {
+    route.view;
+    nav?.querySelector('[aria-current=page]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+  });
 </script>
 
 <header>
@@ -25,15 +32,15 @@
       </svg>
       <span class="name">ERH Lens</span>
     </a>
-    <nav aria-label="Views">
+    <nav aria-label="Views" bind:this={nav}>
       {#each NAV as n (n.view)}
         <a href={href(n.view)} aria-current={route.view === n.view ? 'page' : undefined}>{n.label}</a>
       {/each}
-      <button class="tourbtn" onclick={startTour} aria-pressed={tour.active}>
-        <svg viewBox="0 0 12 12" width="9" height="9" aria-hidden="true"><path d="M2 1l8 5-8 5z" fill="currentColor" /></svg>
-        Tour
-      </button>
     </nav>
+    <button class="tourbtn" onclick={() => startTour()}>
+      <svg viewBox="0 0 12 12" width="9" height="9" aria-hidden="true"><path d="M2 1l8 5-8 5z" fill="currentColor" /></svg>
+      Tour
+    </button>
   </div>
 </header>
 
@@ -98,7 +105,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin-left: 8px;
+    margin-left: -12px;
     padding: 0 12px;
     height: 32px;
     align-self: center;
@@ -114,19 +121,32 @@
   .tourbtn:hover {
     border-color: var(--ink-3);
   }
-  @media (max-width: 760px) {
+  @media (max-width: 960px) {
     .bar {
       height: auto;
       flex-wrap: wrap;
       gap: 6px;
       padding-block: 10px 8px;
     }
+    .tourbtn {
+      order: 2;
+      margin-left: auto;
+    }
     nav {
+      order: 3;
       margin-left: 0;
       width: 100%;
       /* fade the right edge to show that the row scrolls */
       mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
       padding-right: 28px;
+    }
+  }
+  @media (pointer: coarse) {
+    nav a {
+      padding-block: 11px;
+    }
+    .tourbtn {
+      height: 40px;
     }
   }
 </style>

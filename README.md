@@ -1,44 +1,58 @@
-# ERH Lens: one hypothesis, three freshwater studies
+# ERH Lens
 
-**Live app: https://hossambd.github.io/erh-lens/** · [start with the 2-minute tour](https://hossambd.github.io/erh-lens/#/overview?tour=1)
+**Live app: https://hossambd.github.io/erh-lens/** · [start with the two-minute tour](https://hossambd.github.io/erh-lens/#/overview?tour=1)
 
-ERH Lens is an interactive comparison of how three freshwater studies interpret, operationalize and test the **enemy release hypothesis**, structured by the H-O-C-E framework (Hypothesis, Operationalization, Context, Evidence). Each of its 64 statements is a verbatim quote, traced to the passage, table or figure it comes from and highlighted on the page. Submitted for the EcoAIRE candidate screening task (TIB, Ref. 44/2026).
+ERH Lens compares how three freshwater studies interpret, operationalize and test the **enemy release hypothesis**, following the H-O-C-E framework (Hypothesis, Operationalization, Context, Evidence). Each of its 65 statements is a verbatim quote, traced to the passage, table or figure it comes from and highlighted on the page. Submitted for the EcoAIRE candidate screening task (TIB, Ref. 44/2026).
 
 ![Overview](docs/screenshots/01-overview.png)
 
+## A five-minute path through the app
+
+Every state of the app has its own URL, so each step below opens exactly what it describes.
+
+1. [Take the tour](https://hossambd.github.io/erh-lens/#/overview?tour=1). Eight stops walk through the argument, and each stop is a real view that you can leave and explore.
+2. [Read the three studies side by side](https://hossambd.github.io/erh-lens/#/compare). Hover a statement to light up its counterparts in the other two studies.
+3. [Open a statement on its page](https://hossambd.github.io/erh-lens/#/compare/E?item=sheath2015.e.retained). The quote is highlighted where it is printed. The arrow keys move to the next passage.
+4. [Open the table that statement cites](https://hossambd.github.io/erh-lens/#/compare/map?item=sheath2015.e.retained&float=Table+1), on the page that carries it.
+5. [See where every statement sits in its paper](https://hossambd.github.io/erh-lens/#/compare/map), section by section, with the tables and figures each one cites.
+6. Judge the studies under [one definition](https://hossambd.github.io/erh-lens/#/lens/Q124288505), then under [another](https://hossambd.github.io/erh-lens/#/lens/Q122204692), and watch Pettersen's verdict change.
+7. [Compare two studies dimension by dimension](https://hossambd.github.io/erh-lens/#/differences/sheath2015+pettersen2016). Each difference is classed as meaning, measurement or context.
+8. [Find the three studies among 248 expert-coded tests](https://hossambd.github.io/erh-lens/#/sheet/HA-I).
+
 ## The finding in three sentences
 
-Three studies compare a host's native and introduced populations and reach three verdicts: partial support, no support, support. The Hi Knowledge experts gave two of them the same code (HAI) and different verdicts. Most of the disagreement is about **meaning**, not measurement: which enemies count, and whether "release" means losing parasite species or carrying a lighter parasite load.
-
-## What the app shows
-
-| View | What you can do |
-| --- | --- |
-| **Tour** | Follow seven stops through the argument. Each stop is a real view of the app, so you can leave the tour at any point and keep exploring. |
-| **Overview** | See the hypothesis (2012 and 2024 definitions), where each study sits on the causal chain, and each study's verdict from its authors and from the Hi Knowledge experts. |
-| **H · O · C · E** | Read the three studies side by side, facet by facet. Hover a statement to light up its counterparts in the other studies; click it to open the source with the passage highlighted. Each evidence statement is marked as supporting the hypothesis, contradicting it, or neutral. |
-| **Definition lens** | Pick one of seven formal ERH variants (Heger et al. 2024, with Wikidata IDs). Each study's results are re-judged under that variant's rule, with every counted and excluded result explained. |
-| **Differences** | Compare the studies on 14 dimensions, each classified as a difference in **meaning**, **measurement** or **context**, with per-pair counts. |
-| **Evidence** | See each paper's own data redrawn (host species, populations, prevalences), plus a ledger of every normalized result. |
-| **Expert sheet** | See the 248 expert-coded ERH tests as a hierarchy of sub-hypotheses (what is compared × which indicator). Click a cell to list its freshwater tests. |
-| **Method** | Read the method, data model, licences and AI disclosure. |
-
-Every view and every open passage has its own URL, for example `#/lens/Q122204692`, `#/compare/E?item=deng2025.e.lost` or `#/sheet/HA-I`.
+Three studies compare a host's native and introduced populations and reach three verdicts: partial support, no support, support. The Hi Knowledge experts gave two of them the same code (HAI) and different verdicts. The studies differ in how they measure, but the split comes mostly from **meaning**: which enemies count, and whether "release" means losing parasite species or carrying a lighter parasite load.
 
 ## Where each task requirement is met
 
 | The task asks for | Where to find it |
 | --- | --- |
-| One hypothesis from the Hi Knowledge network, with its expert sheet explored | **Overview** explains the hypothesis. **Expert sheet** shows all 248 coded tests and the 19 freshwater rows. |
+| One hypothesis from the Hi Knowledge network, with its expert sheet explored | **Overview** explains the hypothesis in its 2012 and 2024 wording. **Expert sheet** shows all 248 coded tests and the 19 freshwater rows. |
 | Three freshwater studies that differ in how the hypothesis is interpreted, measured or tested | [The hypothesis and the studies](#the-hypothesis-and-the-studies), and the **Overview** cards |
-| Where the information appears: text, figures, tables | Every statement names its section, printed page, table and figure, and opens on that page |
-| The H-O-C-E framework | **H · O · C · E**: four rows, three columns, 64 statements; evidence marked supports / contradicts / neutral |
-| Meaningful interactions, and links or precise references | Tour, hover alignment, text filter, source drawer, definition lens, pair selector, clickable hierarchy; links to the PDF page, the full text and the DOI |
-| How the studies operationalize the hypothesis differently | **Differences**, measurement rows; **Evidence** |
+| Where the information appears: text, figures, tables | **H · O · C · E → By place in the paper** arranges the statements by section. Every statement names its section, printed page, table and figure, and opens on that page. A cited table or figure opens on its own page. |
+| The H-O-C-E framework | **H · O · C · E**: four rows, three columns, 65 statements. Each evidence finding is marked supports, contradicts or neutral. |
+| Meaningful interactions, and links or precise references | Tour, hover alignment, text filter, source drawer, table and figure viewer, definition lens, pair selector, clickable hierarchy. Links lead to the PDF page, the full text and the DOI. |
+| How the studies operationalize the hypothesis differently | **Differences**, measurement rows, and **Evidence** |
 | Measurement differences told apart from differences in meaning | **Differences** (each dimension has a fixed kind) and **Definition lens** (same results, seven definitions) |
 | Public URL, screenshots, references, extracted material | This README |
 | Methodology, one page at most | [METHODOLOGY.md](METHODOLOGY.md) |
 | AI disclosure | [AI-assisted tools](#ai-assisted-tools) |
+
+## What the app shows
+
+| View | What you can do |
+| --- | --- |
+| **Tour** | Follow eight stops through the argument. |
+| **Overview** | See the hypothesis, where each study sits on the causal chain, and each study's verdict from its authors and from the Hi Knowledge experts. |
+| **H · O · C · E**, by facet | Read the three studies side by side. Hover a statement to light up its counterparts, click it to open the source, or filter by a word or a table. |
+| **H · O · C · E**, by place in the paper | See the same statements in reading order under Abstract, Introduction, Methods, Results and Discussion, with the tables and figures they cite. |
+| **Definition lens** | Pick one of seven formal ERH variants (Heger et al. 2024, with Wikidata IDs). Each study's results are re-judged under that variant's rule, and every counted or excluded result is explained. |
+| **Differences** | Compare the studies on 14 dimensions, each classified as a difference in **meaning**, **measurement** or **context**, with counts per pair. |
+| **Evidence** | See each paper's own data redrawn (host species, populations, prevalences), and a ledger of every normalized result. |
+| **Expert sheet** | See the 248 expert-coded ERH tests as a hierarchy of sub-hypotheses (what is compared × which indicator). Click a cell to list its freshwater tests. |
+| **Method** | Read the method, data model, licences and AI disclosure. |
+
+The app works with the keyboard, on a phone and in dark mode. A source that is open takes the keyboard focus and gives it back when it closes.
 
 ## The hypothesis and the studies
 
@@ -52,12 +66,14 @@ Every view and every open passage has its own URL, for example `#/lens/Q12220469
 
 ## Findings
 
-1. **What counts as an enemy.** Sheath's fishes kept only 16 of 188 native-range parasite species (8.5%). Counting the local parasites they acquired, their totals match the native range. The same data support or contradict ERH depending on which enemies count.
-2. **What counts as release.** Pettersen's introduced minnows carry the same four *Gyrodactylus* species but about half as many worms per fish (0.35 vs 0.64). The authors define release as species loss, so this does not count. Under the 2024 "reduced pressure" definition, it does.
+1. **What counts as an enemy.** Sheath's fishes kept 16 of 188 native-range parasite species (8.5%), and the specialists among those were significantly fewer per population than at home. Once the local parasites they acquired are counted, their parasite numbers per population are similar to those in the native range. The same data support or contradict ERH depending on which enemies count.
+2. **What counts as release.** Pettersen's introduced minnows carry the same four *Gyrodactylus* species but fewer worms per fish (the paper reports 0.35 against 0.64). The authors define release as species loss, so this does not count. Under the 2024 "reduced pressure" definition, it does.
 3. **How strong the claim is.** All three studies test only the enemy-loss link. None measures performance or invasion success. In the expert sheet, 22% of performance tests support ERH, against 48% of infestation tests.
 4. **Where the studies sit.** All three test the same sub-hypothesis, home vs away × infestation. It is among the best-supported cells of the hierarchy (60% of 42 tests), and they still disagree.
 
 Differences in **measurement** are real but secondary: literature vs own sampling, effort correction vs rarefaction vs bootstrap, and covariates such as host heterozygosity or host length.
+
+Where a paper's own numbers differ from each other, the statement carries a note and the difference is left as it stands. Pettersen's captions give 11 native populations where the text and Table 1 give 14. The 0.35 worms per introduced fish in its text is closer to the figure for all introduced fish in Table 1 (0.36) than to the infected populations it describes (0.58).
 
 ## Methodology
 
@@ -65,7 +81,54 @@ See **[METHODOLOGY.md](METHODOLOGY.md)** (one page). In short:
 
 1. Every statement is a verbatim quote with a location.
 2. Results are normalized so that any definition can be applied to them.
-3. A pipeline verifies every quote against its open-access source on every build.
+3. A pipeline verifies every quote, table reference and figure reference against the open-access source on every build.
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  S1["Sheath 2015<br/>PDF with a text layer"] --> A
+  S2["Pettersen 2016<br/>JATS XML from PMC"] --> J["jats_to_json.py"] --> A
+  S3["Deng 2025<br/>scanned PDF"] --> O["ocr_scanned.py"] --> A
+  C["data/studies/*.json<br/>curated statements, profiles, results"] --> A["anchor_quotes.py<br/>locate and verify"]
+  A --> G["data/anchors, data/floats<br/>highlight boxes, paragraphs, captions"]
+  X["Hi-K_Enemy_release.xlsx"] --> H["hik_extract.py"] --> K["data/hik"]
+  C --> W["Svelte app<br/>static, hash-routed"]
+  G --> W
+  K --> W
+```
+
+The curated files hold what a person decided: the quote, its plain reading, its facet and its location. Everything a script can derive is generated, and the build fails when the two disagree.
+
+A statement, as stored in `data/studies/sheath2015.json`:
+
+```json
+{
+  "id": "sheath2015.e.retained",
+  "facet": "E",
+  "aspect": "result",
+  "label": "Native-range parasites retained",
+  "summary": "Of 188 native-range parasite species across the seven fishes, 16 (8.5%) were found in England and Wales.",
+  "quote": "only 8.5 % of the native parasite species recorded in both ranges (Table 1)",
+  "anchor": { "section": "Results", "pdfPage": 5, "table": "Table 1", "figure": "Fig. 1a" },
+  "stance": "supports"
+}
+```
+
+The same finding, normalized so that a definition can be applied to it:
+
+```json
+{
+  "id": "sheath2015.r.native",
+  "comparison": "HA",
+  "measure": "richness",
+  "enemySet": "native-range",
+  "direction": "lower",
+  "evidence": ["sheath2015.e.retained"]
+}
+```
+
+`aspect` aligns statements across studies, which is what the hover highlight uses. A lens rule in `data/hypothesis.json` states which comparisons, measures and enemy sets count as a test of one definition, and `src/lib/lens.ts` applies it to these results.
 
 ## Provenance and verification
 
@@ -78,23 +141,28 @@ python pipeline/anchor_quotes.py --check
 Quote anchoring (check only)
   deng2025        21/21 quotes anchored via OCR text layer of the scanned PDF (18 exact, 3 within OCR tolerance)
   pettersen2016   22/22 quotes anchored via full-text paragraph
-  sheath2015      21/21 quotes anchored via PDF text layer
+  sheath2015      22/22 quotes anchored via PDF text layer
+  deng2025        5 tables and figures located by caption; all 5 references to them resolve
+  pettersen2016   5 tables and figures located by caption; all 7 references to them resolve
+  sheath2015      5 tables and figures located by caption; all 9 references to them resolve
   deng2025        2 transcribed table rows match the OCR text (n taxa, prev. sum)
 
-All quotes found verbatim (normalized) in their sources; all result numbers grounded.
+All quotes found verbatim (normalized) in their sources; all result numbers grounded;
+all table and figure references resolve.
 ```
 
 The open copy of Deng et al. is a scanned PDF. Its pages were read by OCR once (`pipeline/ocr_scanned.py`) and the recognized text is committed in `data/ocr/`, so the check runs anywhere. A quote passes when at least 94% of its characters match in order, which leaves room for OCR misreadings.
 
-The test suite (`npm test`, 32 tests) checks:
+The test suite (`npm test`, 45 tests) checks:
 
 - every study file against a JSON Schema, and every evidence link;
 - the lens and difference rules;
 - that each evidence stance agrees with the direction of its normalized result;
+- that every statement has a place in its paper, and every cited table or figure was found;
 - that the hierarchy grid accounts for all 248 expert-coded tests;
-- that each transcribed table reproduces the totals its paper states: 8.5% retained, 1278 fish and 253 infected, and a 3.0× ratio.
+- that each transcribed table reproduces the totals its paper states: 8.5% retained, 1278 fish and 253 infected, and a ratio of 3.0.
 
-`npm run smoke` drives the built site in a browser and checks 26 interactions. CI runs the quote check, the type check, the tests and the build before each deployment (`.github/workflows/deploy.yml`).
+`npm run smoke` drives the built site in a browser and checks 53 interactions, including keyboard use, broken links and a phone-sized screen. CI runs the quote check, the type check, the tests, the build and the browser test before each deployment (`.github/workflows/deploy.yml`).
 
 ## Extracted and processed material
 
@@ -104,7 +172,8 @@ The test suite (`npm test`, 32 tests) checks:
 | `data/hypothesis.json` | ERH definitions, the 11 formal variants (Wikidata IDs), the 7 lens rules, and the expert code grammar |
 | `data/dimensions.json` | The 14 comparison dimensions and their kind: meaning, measurement or context |
 | `data/anchors/*.json` | Generated highlight boxes and paragraph anchors (`pipeline/anchor_quotes.py`) |
-| `data/fulltext/pettersen2016.json` | Paragraph-level full text from the PMC JATS XML (`pipeline/jats_to_json.py`) |
+| `data/floats/*.json` | Generated locations of the 15 tables and figures: page and caption box, or HTML anchor and caption text |
+| `data/fulltext/pettersen2016.json` | Paragraph-level full text, tables and figures from the PMC JATS XML (`pipeline/jats_to_json.py`) |
 | `data/ocr/deng2025.json` | OCR text layer of the scanned Deng et al. copy, with word positions (`pipeline/ocr_scanned.py`) |
 | `data/hik/` | The 19 freshwater rows and the aggregate counts from the Hi Knowledge enemy release sheet (`pipeline/hik_extract.py`) |
 | `data/schema/study.schema.json` | JSON Schema for a study file |
@@ -112,27 +181,38 @@ The test suite (`npm test`, 32 tests) checks:
 
 ## Run locally
 
+Requires Node 22 or later. Python 3.10 or later is needed only for the pipeline.
+
 ```bash
 npm install
 npm run dev          # http://localhost:5173
 npm test             # unit and data-integrity tests
+npm run check        # type check
 npm run build        # static site in dist/
-npm run smoke        # browser smoke test of the key interactions (after a build)
-npm run screenshots  # regenerates docs/screenshots with a local Edge or Chrome
+npm run smoke        # browser test of the built site (Edge, or BROWSER_CHANNEL=chrome)
+npm run screenshots  # regenerates docs/screenshots
 ```
 
 The stack is Svelte 5, TypeScript and Vite. The site is fully static with hash routing, so it runs on GitHub Pages under any path. Charts are hand-written SVG, and there is no backend.
 
+## Change a statement, or add a study
+
+1. Edit `data/studies/<study>.json`. A statement needs a facet, an aspect, a plain reading, a verbatim quote and its section. Add the PDF page, and the table or figure if it cites one.
+2. Run `python pipeline/anchor_quotes.py`. It finds the quote, writes its highlight boxes, and stops with a message if the quote is not in the source or sits on another page.
+3. Run `npm test`. The schema, the links between results and evidence, and the stance of each finding are checked.
+
+A fourth study needs its file in `data/studies/`, its open copy (a PDF in `public/papers/` with page images in `public/pages/`, or a JATS XML in `sources/`), its imports in `src/lib/data.ts`, its id in `src/lib/types.ts` and a colour in `src/lib/format.ts`. The paper map, the lens and the difference table read the list of studies. The H-O-C-E grid is laid out for three columns, and the Overview text and the Evidence charts are written per study, so those need editing by hand.
+
 ## Repository layout
 
 ```
-data/        curated and generated data (see above)
-pipeline/    Python: full-text conversion, OCR, quote anchoring and verification, expert-sheet extraction
-src/lib/     data loading, lens rules, difference classifier, tour, router, text matching
-src/views/   the seven views
-src/components/  source drawer, page and paragraph viewers, tour, charts, cards
-tests/       Vitest suites
-scripts/     screenshot generation and browser smoke test
+data/            curated and generated data (see above)
+pipeline/        Python: full-text conversion, OCR, quote and caption anchoring, expert-sheet extraction
+src/lib/         data loading, lens rules, difference classifier, paper map, tour, router, text matching
+src/views/       the seven views
+src/components/  source drawer, page and paragraph viewers, paper map, tour, charts, cards
+tests/           Vitest suites
+scripts/         screenshot generation and browser test
 ```
 
 ## Screenshots
@@ -140,11 +220,12 @@ scripts/     screenshot generation and browser smoke test
 | | |
 | --- | --- |
 | ![Guided tour](docs/screenshots/11-tour.png) | ![H-O-C-E comparison](docs/screenshots/02-compare.png) |
+| ![The statements by place in each paper](docs/screenshots/14-paper-map.png) | ![A cited table opened on its page](docs/screenshots/15-table-open.png) |
 | ![Evidence marked as supporting, contradicting or neutral](docs/screenshots/12-evidence-stance.png) | ![Source highlighted on the page](docs/screenshots/03-source-page.png) |
 | ![Source highlighted in the full text](docs/screenshots/04-source-fulltext.png) | ![Source highlighted on a scanned page](docs/screenshots/13-source-scanned.png) |
 | ![Definition lens](docs/screenshots/05-lens.png) | ![Differences](docs/screenshots/06-differences.png) |
 | ![Evidence](docs/screenshots/07-evidence.png) | ![Expert sheet as a hierarchy](docs/screenshots/08-sheet.png) |
-| ![Mobile](docs/screenshots/09-mobile.png) | ![Dark mode](docs/screenshots/10-dark.png) |
+| ![Phone](docs/screenshots/09-mobile.png) | ![Dark mode](docs/screenshots/10-dark.png) |
 
 ## References
 
@@ -158,9 +239,16 @@ scripts/     screenshot generation and browser smoke test
 
 ## AI-assisted tools
 
-This project was built with the help of **Claude (Anthropic), used through Claude Code**. It was used to search the literature, draft the extraction and structuring of the H-O-C-E statements, and write the application, pipeline and tests.
+This project was built with the help of **Claude (Anthropic), used through Claude Code**. It was used to search the literature, draft the extraction and structuring of the H-O-C-E statements, and write the application, pipeline and tests. A second pass with the same tool compared each plain reading with its quote and the surrounding text, and reviewed the interface code.
 
 No quoted text is generated. Every quote is located in its open-access source by `pipeline/anchor_quotes.py`, which runs in CI, and every number in a result statement must appear in its evidence. The OCR text of the scanned paper comes from the recognizer built into Windows (Windows.Media.Ocr), not from a language model. Interpretations and coding decisions remain the author's responsibility.
+
+## Limitations
+
+- Three papers and one annotator. Where the experts coded a study too, both codes are shown.
+- A plain reading is an interpretation. The quote beside it is the evidence, and the two can be compared on every card.
+- Deng's quotes are checked against OCR text, not a publisher text layer.
+- None of the three studies measures host performance, so the causal half of ERH is not evaluated here.
 
 ## Licences
 

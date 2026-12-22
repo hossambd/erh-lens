@@ -4,12 +4,15 @@ import deng from '../../data/studies/deng2025.json';
 import anchorsSheath from '../../data/anchors/sheath2015.json';
 import anchorsPettersen from '../../data/anchors/pettersen2016.json';
 import anchorsDeng from '../../data/anchors/deng2025.json';
+import floatsSheath from '../../data/floats/sheath2015.json';
+import floatsPettersen from '../../data/floats/pettersen2016.json';
+import floatsDeng from '../../data/floats/deng2025.json';
 import hypothesisJson from '../../data/hypothesis.json';
 import dimensionsJson from '../../data/dimensions.json';
 import pettersenText from '../../data/fulltext/pettersen2016.json';
 import hikSummary from '../../data/hik/summary.json';
 import hikFreshwater from '../../data/hik/freshwater.json';
-import type { Anchor, Dimension, FormalVariant, FulltextSection, Item, LensVariant, Study, StudyId } from './types';
+import type { Anchor, Dimension, FormalVariant, FulltextSection, Item, LensVariant, PaperFloat, Study, StudyId } from './types';
 
 const anchorFiles = {
   sheath2015: anchorsSheath,
@@ -32,6 +35,18 @@ export const studyById = Object.fromEntries(studies.map((s) => [s.id, s])) as Re
 export const itemById: Record<string, Item & { study: Study }> = Object.fromEntries(
   studies.flatMap((s) => s.items.map((i) => [i.id, { ...i, study: s }])),
 );
+
+/** A statement by id, or undefined. Ids arrive from the URL, so an inherited key such as "constructor" must not match. */
+export function findItem(id: string): (Item & { study: Study }) | undefined {
+  return Object.hasOwn(itemById, id) ? itemById[id] : undefined;
+}
+
+/** Tables and figures of each paper, keyed by their canonical name ("Table 2", "Fig. 1"). */
+export const floats = {
+  sheath2015: floatsSheath,
+  pettersen2016: floatsPettersen,
+  deng2025: floatsDeng,
+} as unknown as Record<StudyId, Record<string, PaperFloat>>;
 
 export interface Hypothesis {
   id: string;

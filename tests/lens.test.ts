@@ -37,6 +37,15 @@ describe('definition lens', () => {
     expect(j.matched.filter((m) => m.release).map((m) => m.result.host)).toEqual(['C. fluminea']);
   });
 
+  it('specialist enemies (Q124288498): Sheath is mixed, since specialists of the native range were lost but specialists of any origin did not differ', () => {
+    const j = judge(studyById.sheath2015, lens('Q124288498'));
+    expect(j.enemy).toBe('mixed');
+    expect(j.matched.map((m) => [m.result.id, m.release])).toEqual([
+      ['sheath2015.r.specialistNative', true],
+      ['sheath2015.r.specialist', false],
+    ]);
+  });
+
   it('causal variants flag the untested outcome', () => {
     for (const s of Object.values(studyById)) {
       expect(judge(s, lens('Q122204692')).outcomeUntested).toBe(true);

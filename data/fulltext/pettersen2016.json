@@ -259,25 +259,35 @@
       ]
     }
   ],
-  "tables": [
+  "floats": [
+    {
+      "id": "Fig1",
+      "label": "Fig. 1",
+      "kind": "figure",
+      "caption": "Sampling locations in Norway. The 43 minnow sampling locations in Norway (see Table 1). The 11 native minnow populations were collected from the grey part of the map"
+    },
     {
       "id": "Tab1",
       "label": "Table 1",
+      "kind": "table",
       "caption": "Summary information for the sampled minnow Phoxinus phoxinus populations (11 native and 29 introduced; location number refers to Fig. 1). Location name, river name, sample size of minnow, number of minnows infected with Gyrodactylus spp., and infection intensity (summed number of Gyrodactylus spp.) in the population are given. Three measures of mean population specific genetic variability are also given: heterozygosity, gene diversity and allelic richness (with standard deviations)"
     },
     {
       "id": "Tab2",
       "label": "Table 2",
+      "kind": "table",
       "caption": "The number of minnows from native and introduced populations infected with G. aphyae, G. macronycus, G. magnificus, G. phoxini. For population numbers se Fig. 1"
     },
     {
       "id": "Tab3",
       "label": "Table 3",
+      "kind": "table",
       "caption": "Analysis of molecular variance (AMOVA) based on 11 microsatellites for the 43 minnow populations. The two groups are defined by 29 introduced and 14 native minnow populations. Variance is partitioned among the groups, among populations and within populations using random permutations"
     },
     {
       "id": "Tab4",
       "label": "Table 4",
+      "kind": "table",
       "caption": "Summary result from the generalized linear model on number of Gyrodactylus spp. Individuals per minnow host, with population group (native or introduced minnow populations) as factor and individual minnow heterozygosity as covariate. Population identity was nested under population group. In this test we only used the infected populations (29 populations, 880 individuals)"
     }
   ]

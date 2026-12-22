@@ -1,6 +1,6 @@
 <script lang="ts">
   import { hik, hypothesis, studies, studyById } from '../lib/data';
-  import { expertTone, STUDY_COLOR } from '../lib/format';
+  import { expertTone, STUDY_COLOR, shortAuthors } from '../lib/format';
   import { href, route } from '../lib/router.svelte';
   import StudyChip from '../components/StudyChip.svelte';
 
@@ -116,12 +116,13 @@
             {#each INDICATORS as i (i.key)}
               {@const s = stat(cells[c.key]?.[i.key])}
               {#if s.total}
+                <span role="cell" class="cellwrap">
                 <a
-                  role="cell"
                   class="cell"
                   class:here={c.key === 'HA' && i.key === 'I'}
                   class:on={isOn(c.key, i.key)}
                   href={href('sheet', isOn(c.key, i.key) ? '' : `${c.key}-${i.key}`)}
+                  aria-current={isOn(c.key, i.key) ? 'true' : undefined}
                   aria-label="{c.label}, {i.label}: {s.parts.map((p) => `${p.n} ${p.v}`).join(', ')}"
                 >
                   <span class="big serif">{pct(s.share)}</span>
@@ -134,6 +135,7 @@
                     </span>
                   {/if}
                 </a>
+                </span>
               {:else}
                 <span role="cell" class="cell none tiny muted">no tests</span>
               {/if}
@@ -207,9 +209,11 @@
           {@const s = ours(r)}
           <tr class:ours={s} style:--c={s ? STUDY_COLOR[s.id] : undefined}>
             <td>
-              <span class="who">{r.authors.split(',')[0].split(' and ')[0]}{r.authors.includes(',') || r.authors.includes(' and ') ? ' et al.' : ''} {r.year}</span>
-              <span class="ttl tiny muted">{r.title}</span>
-              {#if s}<a class="inapp tiny" href={href('compare')}>in this app →</a>{/if}
+              <div class="study">
+                <span class="who">{shortAuthors(r.authors)} {r.year}</span>
+                <span class="ttl tiny muted">{r.title}</span>
+                {#if s}<a class="inapp tiny" href={href('compare')}>in this app →</a>{/if}
+              </div>
             </td>
             <td><span class="code tag">{r.code}</span></td>
             <td><span class="pill {expertTone(r.verdict)}">{r.verdict}</span></td>
@@ -224,12 +228,14 @@
         {#if showDeng}
           <tr class="ours new" style:--c={STUDY_COLOR.deng2025}>
             <td>
-              <span class="who">Deng et al. {deng.year}</span>
-              <span class="ttl tiny muted">{deng.title}</span>
-              <span class="tiny newtag">not in the sheet (published later); coded here with the experts’ scheme</span>
+              <div class="study">
+                <span class="who">Deng et al. {deng.year}</span>
+                <span class="ttl tiny muted">{deng.title}</span>
+                <span class="tiny newtag">not in the sheet (published later), coded here with the experts’ scheme</span>
+              </div>
             </td>
-            <td><span class="code tag">HAI</span></td>
-            <td><span class="pill ok">Supported</span></td>
+            <td><span class="code tag">{deng.verdict.expert.code}</span></td>
+            <td><span class="pill {expertTone(deng.verdict.expert.verdict)}">{deng.verdict.expert.verdict}</span></td>
             <td class="small">Aliens in native and invaded range</td>
             <td class="small"><i>Sinanodonta woodiana, Corbicula fluminea</i></td>
             <td class="small">Asia, Europe</td>
@@ -325,6 +331,9 @@
     font-weight: 620;
     font-size: 14px;
   }
+  .cellwrap {
+    display: grid;
+  }
   .cell {
     display: grid;
     gap: 4px;
@@ -408,6 +417,12 @@
     white-space: nowrap;
     overflow: hidden;
   }
+  @media (prefers-color-scheme: dark) {
+    /* the dark theme's bar colours are light, so their labels turn dark */
+    .bar span {
+      color: var(--bg);
+    }
+  }
   .seg-ok {
     background: var(--ok);
   }
@@ -483,7 +498,7 @@
     border-bottom: 1px solid var(--line);
     vertical-align: top;
   }
-  td:first-child {
+  .study {
     display: grid;
     gap: 2px;
     max-width: 420px;

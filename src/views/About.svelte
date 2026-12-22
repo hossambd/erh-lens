@@ -42,9 +42,9 @@
     <h2 class="serif">3. Extracting H, O, C and E</h2>
     <p>
       Each paper was read in full. Every statement records its facet, an alignment key (“aspect”), a one-line plain
-      reading, a verbatim quote and its location (section, printed page, table or figure). Evidence statements also
-      record whether the finding supports the prediction of fewer enemies in the new range, contradicts it, or is
-      neutral. Results are also stored in a normalized form (comparison, measure, enemy set, direction), so that any
+      reading, a verbatim quote and its location (section, printed page, table or figure). Each evidence finding also
+      records whether it supports the prediction of fewer enemies in the new range, contradicts it, or is neutral.
+      The authors’ own verdicts are kept apart. Results are also stored in a normalized form (comparison, measure, enemy set, direction), so that any
       definition of the hypothesis can be applied to them.
     </p>
 
@@ -56,8 +56,10 @@
       full text. The open copy of Deng et al. is a scanned PDF, so its pages were first read by OCR
       (<span class="code">pipeline/ocr_scanned.py</span>); a quote is accepted when at least 94% of its characters
       match in order, which allows for OCR misreadings, and the two hand-transcribed rows of Table 2 are re-read in
-      the OCR text. The script fails if a quote is missing, sits on a different page than curated, or if a number in
-      a result does not appear in its evidence. It runs in CI on every push.
+      the OCR text. The script also finds each table and figure by its caption, so that a cited table opens on its
+      own page. It fails if a quote is missing or sits on a different page than curated, if a statement cites a
+      table or figure the source does not contain, or if a number in a result does not appear in its evidence. It
+      runs in CI on every push.
     </p>
 
     <h2 class="serif">5. Meaning vs measurement</h2>
@@ -73,6 +75,7 @@
     <h2 class="serif">Limitations</h2>
     <ul>
       <li>Three papers and a single annotator. Where the experts also coded a study, both codes are shown.</li>
+      <li>A plain reading is an interpretation. The quote beside it is the evidence, and both are on every card.</li>
       <li>The Deng et al. quotes are checked against OCR text, not a publisher text layer. Eighteen of the 21 match exactly, and 3 within the OCR tolerance.</li>
       <li>None of the three studies measures host performance, so the causal half of ERH is not evaluated here.</li>
     </ul>
@@ -93,7 +96,7 @@
       <h3>AI-assisted tools</h3>
       <p class="small">
         Claude (Anthropic), used through Claude Code, helped search the literature, extract and structure the H-O-C-E
-        statements, and write the code. No quote is generated. Every one is located verbatim in its source by the
+        statements, write the code, and compare each plain reading with its quote. No quote is generated. Every one is located verbatim in its source by the
         provenance check, which runs on every build. Interpretations and coding remain the author’s responsibility.
       </p>
     </div>

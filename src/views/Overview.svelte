@@ -31,7 +31,7 @@
       it comes from what each study <em>means</em> by “enemy” and “release”.
     </p>
     <div class="cta">
-      <button class="btn primary" onclick={startTour}>
+      <button class="btn primary" onclick={() => startTour()}>
         <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 1l8 5-8 5z" fill="currentColor" /></svg>
         Take the 2-minute tour
       </button>
@@ -84,7 +84,7 @@
 </section>
 
 <section class="wrap section">
-  <div class="puzzle">
+  <div class="puzzle on-dark">
     <div>
       <p class="eyebrow">The puzzle</p>
       <h2 class="serif">Same expert code, opposite verdicts</h2>
@@ -92,9 +92,10 @@
         The Hi Knowledge experts coded both <StudyChip study={sheath} size="sm" /> and
         <StudyChip study={pettersen} size="sm" /> as <span class="code tag">HAI</span>, a home-vs-away comparison of
         infestation. Sheath was coded <span class="pill ok">Supported</span>, Pettersen
-        <span class="pill mixed">Undecided</span>, and Pettersen’s own authors say <em>no support</em>. The measurements
-        barely differ, but the meanings do. Sheath counts only the parasites a fish brought from home, while Pettersen
-        counts parasite species and sets aside the fact that introduced minnows carry half as many worms.
+        <span class="pill mixed">Undecided</span>, and Pettersen’s own authors say <em>no support</em>. Their methods
+        differ, but the split comes mostly from meaning. Sheath find release only among the parasites a fish brought
+        from home. Pettersen define release as losing parasite species, so the lower worm load of their introduced
+        minnows does not count.
       </p>
     </div>
     <div class="puzzle-cta">
@@ -216,10 +217,6 @@
     border-radius: var(--r-lg);
     background: #1b1a17;
     color: #f6f4ef;
-    --ink-3: #a7a096;
-    --line: #3a3732;
-    --bg-2: #2a2824;
-    --surface: #1b1a17;
   }
   .puzzle p {
     margin-top: 10px;

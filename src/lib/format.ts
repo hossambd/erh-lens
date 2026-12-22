@@ -41,8 +41,27 @@ export function locationParts(study: Study, a: Anchor): string[] {
   return parts.filter(Boolean) as string[];
 }
 
+/** "A", "A & B" or "A et al." from a list of surnames. */
+function etAl(surnames: string[]): string {
+  return surnames.length > 2 ? `${surnames[0]} et al.` : surnames.join(' & ');
+}
+
+/**
+ * Short form of an author string as the expert sheet writes it, in either of its two styles:
+ * "Kvach, Y. and Stepien, C. A." or "Genner MJ, Michel E and Todd JA".
+ */
+export function shortAuthors(authors: string): string {
+  const surnames = authors
+    .replace(/ and /g, ', ')
+    .split(',')
+    .map((part) => part.trim())
+    .filter((part) => part && !/^([A-Z]\.\s?)+$/.test(part)) // drop "C. A."
+    .map((part) => part.replace(/\s+[A-Z]{1,4}$/, '')); // drop a trailing "MJ"
+  return etAl(surnames);
+}
+
 export function citation(study: Study): string {
-  const authors = study.authors.length > 2 ? `${study.authors[0].split(' ').pop()} et al.` : study.authors.map((a) => a.split(' ').pop()).join(' & ');
+  const authors = etAl(study.authors.map((a) => a.split(' ').pop() ?? a));
   return `${authors} (${study.year}). ${study.title}. ${study.journal} ${study.volume}: ${study.pages}. https://doi.org/${study.doi}`;
 }
 

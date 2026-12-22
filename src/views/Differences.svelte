@@ -22,12 +22,12 @@
   const HEADLINES = [
     {
       title: 'What counts as an enemy',
-      body: 'Sheath measures release against the co-evolved, native-range fauna: 16 of 188 parasite species made the trip. Counting every parasite, including the local generalists the fishes picked up, the totals match. Same data, opposite verdicts.',
+      body: 'Sheath measure release against the native-range fauna, and 16 of 188 parasite species made the trip. Counting every parasite, including the local generalists the fishes picked up, the numbers per population no longer differ. The same data support the hypothesis or contradict it, depending on which enemies count.',
       items: ['sheath2015.e.retained', 'sheath2015.e.total', 'sheath2015.e.acquired'],
     },
     {
       title: 'What counts as release',
-      body: 'Pettersen equate release with losing parasite species. Their introduced minnows carry about half as many worms per fish, but that does not count. Under the 2024 definition of reduced enemy pressure, it would count as partial release.',
+      body: 'Pettersen equate release with losing parasite species. Their introduced minnows carry fewer worms per fish, but that does not count. Under the 2024 definition of reduced enemy pressure, it would count as release.',
       items: ['pettersen2016.h.abstract', 'pettersen2016.e.abundance', 'pettersen2016.h.imprecise'],
     },
     {
@@ -66,18 +66,18 @@
 <section class="wrap section">
   <div class="pairbar">
     <div class="pairs" role="group" aria-label="Study pair">
-      <a class="pairbtn" class:on={!selectedPair} href={href('differences')}>
+      <a class="pairbtn" class:on={!selectedPair} href={href('differences')} aria-current={!selectedPair ? 'true' : undefined}>
         <span class="pname">All three</span>
         <span class="tiny muted">every dimension</span>
       </a>
       {#each pairs as p (p.a.id + p.b.id)}
-        <a class="pairbtn" class:on={selectedPair === p} href={href('differences', `${p.a.id}+${p.b.id}`)}>
+        <a class="pairbtn" class:on={selectedPair === p} href={href('differences', `${p.a.id}+${p.b.id}`)} aria-current={selectedPair === p ? 'true' : undefined}>
           <span class="pname">
             <i style:background={STUDY_COLOR[p.a.id]}></i>{p.a.label.split(' ')[0]}
             <span class="muted">vs</span>
             <i style:background={STUDY_COLOR[p.b.id]}></i>{p.b.label.split(' ')[0]}
           </span>
-          <span class="stack" aria-label="{p.counts.meaning} meaning, {p.counts.measurement} measurement, {p.counts.context} context differences">
+          <span class="stack" role="img" aria-label="{p.counts.meaning} meaning, {p.counts.measurement} measurement, {p.counts.context} context differences">
             {#each KINDS as k (k)}
               {#each Array(p.counts[k]) as _, n (n)}<b class="k-{k}"></b>{/each}
             {/each}

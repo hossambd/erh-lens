@@ -19,7 +19,7 @@
 </script>
 
 <figure class="chain">
-  <svg viewBox="0 0 {W} {H}" role="img" aria-labelledby="chain-title chain-desc">
+  <svg viewBox="0 0 {W} {H}" role="group" aria-labelledby="chain-title chain-desc">
     <title id="chain-title">All three studies test enemy loss; none tests invasion success</title>
     <desc id="chain-desc">
       The enemy release hypothesis as a causal chain of four steps, from introduction and enemy loss to rising
@@ -76,9 +76,17 @@
 <style>
   .chain {
     margin: 0;
+    overflow-x: auto; /* on a phone the chain scrolls sideways and its text keeps its size */
+  }
+  @media (max-width: 860px) {
+    .chain {
+      /* fade the right edge to show that the chain continues */
+      mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+    }
   }
   svg {
     width: 100%;
+    min-width: 780px;
     height: auto;
     font-family: var(--sans);
     overflow: visible;

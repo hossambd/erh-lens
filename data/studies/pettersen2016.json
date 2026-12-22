@@ -30,7 +30,7 @@
     "region": "Norway",
     "design": "Own sampling of native and translocated populations of one species"
   },
-  "headline": "Native and translocated minnows share the same four Gyrodactylus species, but introduced fish carry about half as many worms.",
+  "headline": "Native and introduced minnows carry the same four Gyrodactylus species, but introduced fish carry fewer worms per host.",
   "verdict": {
     "authors": "not-supported",
     "authorsText": "“no support to the enemy release hypothesis”",
@@ -54,7 +54,7 @@
       "code": [
         "gyrodactylus"
       ],
-      "text": "One genus of host-specific monogeneans, Gyrodactylus.",
+      "text": "One genus of monogeneans that are often host specific, Gyrodactylus.",
       "items": [
         "pettersen2016.c.hostspecific"
       ]
@@ -63,9 +63,10 @@
       "code": [
         "richness"
       ],
-      "text": "Release = fewer parasite species; the authors set abundance aside as outside the hypothesis.",
+      "text": "Release = fewer parasite species. The authors report abundance but do not count it as release.",
       "items": [
-        "pettersen2016.h.imprecise"
+        "pettersen2016.h.imprecise",
+        "pettersen2016.e.conclusion"
       ]
     },
     "comparison": {
@@ -83,8 +84,9 @@
         "prevalence",
         "abundance"
       ],
-      "text": "Species composition, prevalence, and mean abundance per host.",
+      "text": "Species composition, prevalence and mean abundance per host.",
       "items": [
+        "pettersen2016.e.species",
         "pettersen2016.o.prevalence",
         "pettersen2016.o.glm"
       ]
@@ -111,7 +113,7 @@
       "code": [
         "heterozygosity"
       ],
-      "text": "Host heterozygosity from 11 microsatellites.",
+      "text": "Host heterozygosity.",
       "items": [
         "pettersen2016.o.heterozygosity"
       ]
@@ -141,14 +143,14 @@
       ],
       "text": "Norway.",
       "items": [
-        "pettersen2016.o.sampling"
+        "pettersen2016.h.aim"
       ]
     },
     "introduction": {
       "code": [
         "within-country"
       ],
-      "text": "Translocation of a native species within Norway, by live bait, stocking and new waterways.",
+      "text": "Human translocation of a species native to Norway, by live bait, stocking and reorganized waterways.",
       "items": [
         "pettersen2016.c.translocation"
       ]
@@ -157,7 +159,7 @@
       "code": [
         "direct"
       ],
-      "text": "Direct life cycle (monogeneans).",
+      "text": "Direct life cycle, passed on by contact between hosts.",
       "items": [
         "pettersen2016.c.hostspecific"
       ]
@@ -166,9 +168,10 @@
       "code": [
         "lakes-rivers"
       ],
-      "text": "Rivers and lakes; introduced populations in colder mountain lakes.",
+      "text": "Native populations at lower altitudes, introduced ones mostly in high mountain lakes, where temperature regimes may differ.",
       "items": [
-        "pettersen2016.c.altitude"
+        "pettersen2016.c.altitude",
+        "pettersen2016.c.temperature"
       ]
     }
   },
@@ -202,7 +205,7 @@
       "measure": "abundance",
       "enemySet": "specialist",
       "direction": "lower",
-      "text": "Mean abundance 0.35 worms per host in introduced vs 0.64 in native populations.",
+      "text": "Mean abundance in infected populations was 0.35 worms per host in introduced fish vs 0.64 in native fish.",
       "evidence": [
         "pettersen2016.e.abundance"
       ]
@@ -214,7 +217,7 @@
       "facet": "H",
       "aspect": "definition",
       "label": "ERH as defined in the abstract",
-      "summary": "A narrow, comparative reading, in which parasite species are lost when a host is moved.",
+      "summary": "A narrow claim about process. Parasite species are lost when a host is introduced into a new environment.",
       "quote": "The enemy release hypothesis states that parasite species will be lost from host populations when the host is introduced into new environments.",
       "anchor": {
         "section": "Abstract · Background"
@@ -224,7 +227,7 @@
       "id": "pettersen2016.h.background",
       "facet": "H",
       "aspect": "definition",
-      "label": "ERH as defined in the introduction",
+      "label": "ERH as defined in the background",
       "summary": "Here the hypothesis becomes causal. Losing enemies frees energy for growth and reproduction.",
       "quote": "The “enemy release hypothesis” (ERH) states that introduced species lose some of their natural enemies such as pathogens and parasites in the new environment [26, 27]. This will provide a fitness advantage as less energy is used to respond to the parasites and more can be allocated to growth and reproduction.",
       "anchor": {
@@ -236,19 +239,19 @@
       "facet": "H",
       "aspect": "definition",
       "label": "ERH as defined in the discussion",
-      "summary": "A third wording compares introduced with native species, though the study compares populations of one species.",
+      "summary": "A third wording, in which introduced species should harbour fewer parasite species than native species.",
       "quote": "The “enemy release hypothesis” suggests that introduced species should harbour fewer parasite species than native species.",
       "anchor": {
         "section": "Discussion"
       },
-      "note": "The paper uses three different wordings of the hypothesis."
+      "note": "The paper uses three different wordings of the hypothesis. This one compares species, while the study compares populations of one species."
     },
     {
       "id": "pettersen2016.h.imprecise",
       "facet": "H",
       "aspect": "critique",
       "label": "The authors' critique of ERH",
-      "summary": "The authors argue the hypothesis is imprecise because it ignores how many parasites each host carries.",
+      "summary": "The authors suggest the hypothesis may be imprecise, because it usually considers only which parasite species are present and not how many each host carries.",
       "quote": "the enemy-release-hypothesis may be imprecise as it usually only considers presence or absence of parasite species. The parasite species-specific abundance of hosts is not taken into account.",
       "anchor": {
         "section": "Discussion"
@@ -329,7 +332,7 @@
       "facet": "O",
       "aspect": "covariates",
       "label": "Host genetics as covariate",
-      "summary": "Each fish's heterozygosity, from 11 microsatellites, enters the models.",
+      "summary": "Estimated heterozygosity of the host enters the models as a covariate.",
       "quote": "We used estimated hetereozygosity as a covariate in the statistical analyses",
       "anchor": {
         "section": "Methods · Genetic diversity in the minnow hosts"
@@ -341,18 +344,19 @@
       "facet": "C",
       "aspect": "introduction",
       "label": "How minnows were moved",
-      "summary": "A native species spread within Norway by people, through live bait, stocking and new waterways.",
+      "summary": "People founded new minnow populations through live bait, stocking and the reorganization of waterways.",
       "quote": "During the last decades, new minnow populations have been established due to human activities such as fishing with live bait, stocking (intentional and non-intentional), and reorganization of waterways",
       "anchor": {
         "section": "Background"
-      }
+      },
+      "note": "The methods add that the founders seem to have diverse origins, some moved at local scales and some at regional (European) scales."
     },
     {
       "id": "pettersen2016.c.altitude",
       "facet": "C",
       "aspect": "habitat",
       "label": "Where introduced populations live",
-      "summary": "Introduced populations sit in mountain lakes, above the upper marine limit.",
+      "summary": "Introduced populations lie mainly in the mountains of southern Norway, all above the upper marine limit.",
       "quote": "The introduced minnow populations were mainly located in mountainous regions in southern Norway, and all above the upper marine limit",
       "anchor": {
         "section": "Methods · Study area and sampling",
@@ -363,8 +367,8 @@
       "id": "pettersen2016.c.temperature",
       "facet": "C",
       "aspect": "setting",
-      "label": "Different thermal regimes",
-      "summary": "Native and introduced lakes differ in altitude and so in temperature, which matters for Gyrodactylus.",
+      "label": "Thermal regimes may differ",
+      "summary": "Water temperature regimes may differ, because native populations lie at lower altitudes and introduced ones are usually in high mountain lakes.",
       "quote": "The water temperature regimes may differ between native minnow populations located at lower altitudes below the upper marine limit compared with introduced minnow usually found in high mountain lakes.",
       "anchor": {
         "section": "Methods · Study area and sampling"
@@ -375,10 +379,10 @@
       "facet": "C",
       "aspect": "parasites",
       "label": "Which parasites",
-      "summary": "Gyrodactylus species are host specific, so local fishes are an unlikely source of new ones.",
-      "quote": "most Gyrodactylus species seem to be host specific",
+      "summary": "Gyrodactylus species are often highly host specific and have a direct life cycle, passing from fish to fish by contact.",
+      "quote": "Gyrodactylus spp. often exhibit a high degree of host-specificity and a direct life cycle where transmission typically takes place after direct contact with a new host",
       "anchor": {
-        "section": "Discussion"
+        "section": "Background"
       }
     },
     {
@@ -396,12 +400,11 @@
       "id": "pettersen2016.c.bottleneck",
       "facet": "C",
       "aspect": "genetics",
-      "label": "No founder bottleneck",
-      "summary": "Introduced populations kept their genetic diversity, suggesting large or repeated introductions.",
+      "label": "No bottleneck signal",
+      "summary": "No population, native or introduced, showed a significant signal of a bottleneck.",
       "quote": "None of the populations showed a significant signal of a bottleneck event",
       "anchor": {
-        "section": "Results · Genetic variation and demographic tests in minnow populations",
-        "table": "Table 3"
+        "section": "Results · Genetic variation and demographic tests in minnow populations"
       }
     },
     {
@@ -423,7 +426,7 @@
       "facet": "E",
       "aspect": "result",
       "label": "No difference in richness",
-      "summary": "Rarefied Gyrodactylus richness is the same in native and introduced populations.",
+      "summary": "Rarefied Gyrodactylus richness did not differ between native and introduced populations.",
       "quote": "The number of Gyrodactylus species did not differ on minnows classified as belonging to either native or introduced populations",
       "anchor": {
         "section": "Results · Gyrodactylus species diversity and prevalence"
@@ -435,7 +438,7 @@
       "facet": "E",
       "aspect": "result",
       "label": "No difference in prevalence",
-      "summary": "Fish in both groups are equally likely to be infected.",
+      "summary": "Prevalence did not differ significantly between native and introduced minnows.",
       "quote": "The prevalence did not differ between native and introduced minnows",
       "anchor": {
         "section": "Results · Gyrodactylus species diversity and prevalence",
@@ -448,12 +451,13 @@
       "facet": "E",
       "aspect": "result",
       "label": "Fewer worms per fish when introduced",
-      "summary": "Introduced fish carry about half as many worms per host: 0.35 vs 0.64.",
+      "summary": "In the populations where Gyrodactylus was found, introduced fish carried fewer worms per host, a mean of 0.35 against 0.64 in native fish.",
       "quote": "the mean number of Gyrodactylus individuals (all species) per host differed significantly between the native (0.64 ± 1.34, mean ± SD) and introduced (0.35 ± 1.58) minnow groups",
       "anchor": {
         "section": "Results · Gyrodactylus species diversity and prevalence",
         "table": "Table 4"
       },
+      "note": "Recomputed from Table 1, the populations with Gyrodactylus hold 211 worms on 330 native fish (0.64 per fish) and 317 worms on 550 introduced fish (0.58). The 0.35 in the text is close to the figure for all 871 introduced fish (0.36).",
       "stance": "supports",
       "stanceNote": "Fewer worms per fish is reduced enemy pressure. The authors report it but do not count it as release."
     },
@@ -462,7 +466,7 @@
       "facet": "E",
       "aspect": "verdict",
       "label": "Authors' verdict",
-      "summary": "No support, because the species community is the same; the lower load is reported but not counted as release.",
+      "summary": "No support, because the species community is the same. The lower load is reported but not counted as release.",
       "quote": "native and introduced minnow populations did not differ in their species community of Gyrodactylus spp., which lends no support to the enemy release hypothesis. However, the average number of parasites per host was higher in the native than in the introduced minnow.",
       "anchor": {
         "section": "Conclusions"

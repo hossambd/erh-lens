@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion';
   import type { Box, Study } from '../lib/types';
   import { pageImage } from '../lib/format';
 
@@ -6,23 +7,25 @@
 
   let scroller: HTMLDivElement | undefined = $state();
   let zoom = $state(false);
-  let loaded = $state(false);
+  /** The image that has finished loading. Highlights are drawn only on that page, never on the one before it. */
+  let loadedSrc = $state('');
 
   const src = $derived(pageImage(study, pdfPage));
-  const first = $derived(boxes.length ? Math.min(...boxes.map((b) => b.y0)) : 0);
+  const loaded = $derived(loadedSrc === src);
+  const top = $derived(boxes.length ? Math.min(...boxes.map((b) => b.y0)) : 0);
+  const left = $derived(boxes.length ? Math.min(...boxes.map((b) => b.x0)) : 0);
 
-  // Bring the highlighted passage into view once the page image has loaded.
+  // Bring the highlighted passage into view once the page has loaded, and again after zooming.
   $effect(() => {
+    const zoomed = zoom;
     if (!loaded || !scroller) return;
     const img = scroller.querySelector('img');
     if (!img) return;
-    const y = first * img.clientHeight - scroller.clientHeight * 0.32;
-    scroller.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-  });
-
-  $effect(() => {
-    src;
-    loaded = false;
+    scroller.scrollTo({
+      top: Math.max(0, top * img.clientHeight - scroller.clientHeight * 0.32),
+      left: zoomed ? Math.max(0, left * img.clientWidth - 24) : 0,
+      behavior: prefersReducedMotion.current ? 'auto' : 'smooth',
+    });
   });
 </script>
 
@@ -35,16 +38,20 @@
   </div>
   <div class="scroller" bind:this={scroller}>
     <div class="page" class:zoom>
-      <img {src} alt="Page {pdfPage} of {study.short}" onload={() => (loaded = true)} />
-      {#each boxes as b, i (i)}
-        <span
-          class="hl"
-          style:left="{b.x0 * 100}%"
-          style:top="{b.y0 * 100}%"
-          style:width="{(b.x1 - b.x0) * 100}%"
-          style:height="{(b.y1 - b.y0) * 100}%"
-        ></span>
-      {/each}
+      {#key src}
+        <img {src} alt="Page {pdfPage} of {study.short}" decoding="async" onload={() => (loadedSrc = src)} />
+      {/key}
+      {#if loaded}
+        {#each boxes as b, i (i)}
+          <span
+            class="hl"
+            style:left="{b.x0 * 100}%"
+            style:top="{b.y0 * 100}%"
+            style:width="{(b.x1 - b.x0) * 100}%"
+            style:height="{(b.y1 - b.y0) * 100}%"
+          ></span>
+        {/each}
+      {/if}
     </div>
   </div>
 </div>
@@ -76,6 +83,7 @@
   .page {
     position: relative;
     width: 100%;
+    min-height: 240px;
     background: white;
   }
   .page.zoom {

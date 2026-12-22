@@ -3,7 +3,8 @@
 Usage: python pipeline/jats_to_json.py sources/pettersen2016.jats.xml pettersen2016
 
 Every paragraph gets a stable id (section id + paragraph index) so that a quote
-can be anchored to the exact paragraph and shown in context in the app.
+can be anchored to the exact paragraph and shown in context in the app. Tables
+and figures are listed with their caption and their HTML anchor.
 """
 
 from __future__ import annotations
@@ -57,19 +58,24 @@ def main(src: str, study_id: str) -> None:
         if paras:
             sections.append({"id": sid, "title": title, "paragraphs": paras})
 
-    tables = []
-    for tw in root.iter("table-wrap"):
-        caption = tw.find("caption")
-        tables.append({
-            "id": tw.get("id"),
-            "label": tw.findtext("label"),
+    # Tables and figures, in document order. Their ids are the anchors of the
+    # open-access HTML (…/PMC4730603/#Tab1), so the app can link straight to them.
+    floats = []
+    for el in root.iter():
+        if el.tag not in SKIP:
+            continue
+        caption = el.find("caption")
+        floats.append({
+            "id": el.get("id"),
+            "label": (el.findtext("label") or "").strip(),
+            "kind": "table" if el.tag == "table-wrap" else "figure",
             "caption": text_of(caption) if caption is not None else "",
         })
 
-    out = {"id": study_id, "source": src, "sections": sections, "tables": tables}
+    out = {"id": study_id, "source": src, "sections": sections, "floats": floats}
     write_json(DATA / "fulltext" / f"{study_id}.json", out)
     print(f"wrote data/fulltext/{study_id}.json: {len(sections)} sections, "
-          f"{sum(len(s['paragraphs']) for s in sections)} paragraphs, {len(tables)} tables")
+          f"{sum(len(s['paragraphs']) for s in sections)} paragraphs, {len(floats)} tables and figures")
 
 
 if __name__ == "__main__":
