@@ -4,7 +4,7 @@
 
 ERH Lens compares how three freshwater studies interpret, operationalize and test the **enemy release hypothesis**, following the H-O-C-E framework (Hypothesis, Operationalization, Context, Evidence). Each of its 65 statements is a verbatim quote, traced to the passage, table or figure it comes from and highlighted on the page. Submitted for the EcoAIRE candidate screening task (TIB, Ref. 44/2026).
 
-![Overview](docs/screenshots/01-overview.png)
+![The overview, with the hypothesis and the three studies on its causal chain](docs/screenshots/01-overview.png)
 
 ## A five-minute path through the app
 

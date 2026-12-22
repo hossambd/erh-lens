@@ -8,6 +8,7 @@
 //   page    a whole page from header to footer. The two pages of a row are captured at the
 //           height of the taller one.
 //   phone   one 390 × 844 phone screen
+// The image at the top of the README is the start of the overview, down to the end of the causal chain.
 import { preview } from 'vite';
 import { chromium } from 'playwright-core';
 import { mkdir, readdir, rm } from 'node:fs/promises';
@@ -17,8 +18,8 @@ const SCREEN = { width: 1440, height: 900 };
 const PHONE = { width: 390, height: 844 };
 
 const SHOTS = [
-  // The image at the top of the README: the whole overview.
-  { name: '01-overview', hash: '#/overview', full: true },
+  // The image at the top of the README. It ends below the causal chain, so that no card is cut.
+  { name: '01-overview', hash: '#/overview', until: '.chain-card' },
 
   { name: '02-tour', hash: '#/overview?tour=1', tourStops: 5 },
   { name: '03-grid', hash: '#/compare', hover: /ERH as the paper states it/ },
@@ -58,13 +59,20 @@ async function open(page, hash) {
 }
 
 // The height of each row of whole pages: that of its taller page.
+// The height of a capture that ends below an element: the bottom of that element, plus a margin.
 const rowHeight = {};
+const untilHeight = {};
 const probe = await browser.newPage({ viewport: SCREEN });
-for (const s of SHOTS.filter((s) => s.row)) {
+for (const s of SHOTS.filter((s) => s.row || s.until)) {
   await probe.goto('about:blank');
   await open(probe, s.hash);
-  const height = await probe.evaluate(() => document.documentElement.scrollHeight);
-  rowHeight[s.row] = Math.max(rowHeight[s.row] ?? 0, height);
+  if (s.until) {
+    const bottom = await probe.locator(s.until).first().evaluate((el) => el.getBoundingClientRect().bottom + scrollY);
+    untilHeight[s.name] = Math.round(bottom) + 40;
+  } else {
+    const height = await probe.evaluate(() => document.documentElement.scrollHeight);
+    rowHeight[s.row] = Math.max(rowHeight[s.row] ?? 0, height);
+  }
 }
 await probe.close();
 
@@ -73,7 +81,7 @@ for (const s of SHOTS) {
     s.phone
       ? { viewport: PHONE, deviceScaleFactor: 2, isMobile: true, hasTouch: true }
       : {
-          viewport: s.row ? { width: SCREEN.width, height: rowHeight[s.row] } : SCREEN,
+          viewport: { width: SCREEN.width, height: rowHeight[s.row] ?? untilHeight[s.name] ?? SCREEN.height },
           deviceScaleFactor: 1.5,
           colorScheme: s.dark ? 'dark' : 'light',
         },
@@ -85,7 +93,7 @@ for (const s of SHOTS) {
   // A page opened from a link shows the keyboard focus ring. A reader who clicked would not see it.
   await page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur());
   await page.waitForTimeout(900);
-  await page.screenshot({ path: `${OUT}/${s.name}.png`, fullPage: Boolean(s.full) });
+  await page.screenshot({ path: `${OUT}/${s.name}.png` });
   console.log('saved', s.name);
   await ctx.close();
 }
