@@ -10,6 +10,13 @@ const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
 const ok = (cond, msg) => { if (!cond) process.exitCode = 1; console.log((cond ? 'PASS ' : 'FAIL ') + msg); }
+// Waits for an element that carries the text. One immediate read can land on a source panel that is still closing.
+const shows = async (selector, text) => {
+  const found = await page.locator(selector).filter({ hasText: text }).first().waitFor({ timeout: 8000 }).then(() => true, () => false);
+  if (!found) console.log('     seen instead: ' + JSON.stringify(await page.locator(selector).allInnerTexts()));
+  return found;
+};
+const sourceClosed = () => page.locator('[role=dialog]').waitFor({ state: 'detached', timeout: 3000 }).catch(() => {});
 
 await page.goto(base + '#/compare', { waitUntil: 'networkidle' });
 await page.getByRole('link', { name: /Fewer worms per fish when introduced/ }).click();
@@ -63,6 +70,7 @@ ok(imgOk, 'page image loads');
 
 // evidence stance
 await page.goto(base + '#/compare/E', { waitUntil: 'networkidle' });
+await sourceClosed();
 ok((await page.locator('.item .stance').count()) === 15, 'every evidence finding carries a stance');
 ok((await page.locator('.rail .fname').count()) === 1, 'a facet can be opened on its own from the URL');
 
@@ -73,16 +81,17 @@ ok((await page.locator('.map .place').count()) === 5, 'the paper map has five se
 await page.locator('.map .entry').first().hover();
 ok((await page.locator('.map .entry.match').count()) >= 2, 'hovering a statement in the map finds its counterparts');
 await page.locator('.map a.float', { hasText: 'Table 1' }).first().click();
-await page.waitForSelector('[role=dialog] .hl');
+const onTablePage = await shows('[role=dialog] .toolbar', 'PDF page 3 of 12');
 ok(page.url().includes('float=Table+1'), 'an open table is in the URL');
-ok(/PDF page 3 of 12/.test(await page.locator('[role=dialog] .toolbar').innerText()), 'a cited table opens on the page that carries it');
+ok(onTablePage, 'a cited table opens on the page that carries it');
+await page.waitForSelector('[role=dialog] .hl');
 await page.locator('[role=dialog]').getByRole('link', { name: /Back to the quoted passage/ }).click();
-await page.waitForTimeout(300);
-ok(/PDF page 5 of 12/.test(await page.locator('[role=dialog] .toolbar').innerText()), 'and the quoted passage is one click back');
+ok(await shows('[role=dialog] .toolbar', 'PDF page 5 of 12'), 'and the quoted passage is one click back');
 await page.goto(base + '#/compare?item=pettersen2016.e.abundance&float=Table+4', { waitUntil: 'networkidle' });
-ok(/generalized linear model/.test(await page.locator('[role=dialog] .caption').innerText()), 'a full-text table shows its caption');
+ok(await shows('[role=dialog] .caption', 'generalized linear model'), 'a full-text table shows its caption');
 ok((await page.locator('[role=dialog] .caption a').getAttribute('href')).endsWith('#Tab4'), 'and links to the table in the open-access full text');
 await page.goto(base + '#/compare', { waitUntil: 'networkidle' });
+await sourceClosed();
 await page.getByPlaceholder(/Filter/).fill('Table 2');
 ok((await page.locator('.item').count()) >= 3 && (await page.locator('.item').count()) < 20, 'the filter finds statements by the table they cite');
 
