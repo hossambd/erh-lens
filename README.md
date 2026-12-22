@@ -217,15 +217,79 @@ scripts/         screenshot generation and browser test
 
 ## Screenshots
 
-| | |
-| --- | --- |
-| ![Guided tour](docs/screenshots/11-tour.png) | ![H-O-C-E comparison](docs/screenshots/02-compare.png) |
-| ![The statements by place in each paper](docs/screenshots/14-paper-map.png) | ![A cited table opened on its page](docs/screenshots/15-table-open.png) |
-| ![Evidence marked as supporting, contradicting or neutral](docs/screenshots/12-evidence-stance.png) | ![Source highlighted on the page](docs/screenshots/03-source-page.png) |
-| ![Source highlighted in the full text](docs/screenshots/04-source-fulltext.png) | ![Source highlighted on a scanned page](docs/screenshots/13-source-scanned.png) |
-| ![Definition lens](docs/screenshots/05-lens.png) | ![Differences](docs/screenshots/06-differences.png) |
-| ![Evidence](docs/screenshots/07-evidence.png) | ![Expert sheet as a hierarchy](docs/screenshots/08-sheet.png) |
-| ![Phone](docs/screenshots/09-mobile.png) | ![Dark mode](docs/screenshots/10-dark.png) |
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/02-tour.png" alt="The guided tour panel over the definition lens"></td>
+    <td width="50%"><img src="docs/screenshots/03-grid.png" alt="The three studies side by side in the H-O-C-E grid, with matching statements lit"></td>
+  </tr>
+  <tr>
+    <td valign="top">The guided tour, at the stop where one verdict changes with the definition</td>
+    <td valign="top">The three studies side by side. A hovered statement lights up its counterparts</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/04-by-facet.png" alt="The evidence row of the grid with a stance on every finding"></td>
+    <td width="50%"><img src="docs/screenshots/05-by-place.png" alt="The statements of each paper arranged from abstract to discussion"></td>
+  </tr>
+  <tr>
+    <td valign="top">The evidence row, each finding marked as supporting, contradicting or neutral</td>
+    <td valign="top">The same statements, placed where they sit in each paper</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/06-source-pdf.png" alt="Source panel showing a PDF page with the quoted passage highlighted"></td>
+    <td width="50%"><img src="docs/screenshots/07-source-fulltext.png" alt="Source panel showing a paragraph of the full text with the quote highlighted"></td>
+  </tr>
+  <tr>
+    <td valign="top">A statement opened on its PDF page, with the quote highlighted</td>
+    <td valign="top">A quote highlighted in the open-access full text</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/08-source-scanned.png" alt="Source panel showing a scanned page with a highlight computed from OCR"></td>
+    <td width="50%"><img src="docs/screenshots/09-table.png" alt="Source panel showing the page that carries Table 1"></td>
+  </tr>
+  <tr>
+    <td valign="top">A quote found by OCR on a scanned page</td>
+    <td valign="top">A cited table, opened on the page that carries it</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/10-lens-home-range.png" alt="Definition lens under the definition fewer enemies than at home"></td>
+    <td width="50%"><img src="docs/screenshots/11-lens-invasion-success.png" alt="Definition lens under the 2024 wording of the hypothesis"></td>
+  </tr>
+  <tr>
+    <td valign="top">Verdicts under the definition “fewer enemies than at home”</td>
+    <td valign="top">Verdicts under the 2024 wording. Pettersen moves from not supported to mixed</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/12-differences.png" alt="Two studies compared dimension by dimension"></td>
+    <td width="50%"><img src="docs/screenshots/13-evidence.png" alt="Charts and a table of the reported results"></td>
+  </tr>
+  <tr>
+    <td valign="top">Two studies compared dimension by dimension, each difference classed as meaning, measurement or context</td>
+    <td valign="top">The numbers the three papers report, redrawn on a common footing</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/14-expert-sheet.png" alt="Grid of the expert-coded tests with one cell selected, and the freshwater tests of that cell"></td>
+    <td width="50%"><img src="docs/screenshots/15-dark.png" alt="The overview in the dark theme"></td>
+  </tr>
+  <tr>
+    <td valign="top">The expert sheet as a hierarchy, with the cell that holds the three studies selected</td>
+    <td valign="top">The overview in the dark theme</td>
+  </tr>
+</table>
+
+On a phone the three studies stack, and a source fills the screen.
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/screenshots/16-phone-overview.png" alt="The overview on a phone"></td>
+    <td width="33%"><img src="docs/screenshots/17-phone-grid.png" alt="The H-O-C-E grid on a phone"></td>
+    <td width="33%"><img src="docs/screenshots/18-phone-source.png" alt="A source opened on a phone"></td>
+  </tr>
+  <tr>
+    <td valign="top">Overview</td>
+    <td valign="top">H-O-C-E grid</td>
+    <td valign="top">A source, opened on its page</td>
+  </tr>
+</table>
 
 ## References
 
@@ -239,7 +303,7 @@ scripts/         screenshot generation and browser test
 
 ## AI-assisted tools
 
-This project was built with the help of **Claude (Anthropic), used through Claude Code**. It was used to search the literature, draft the extraction and structuring of the H-O-C-E statements, and write the application, pipeline and tests. A second pass with the same tool compared each plain reading with its quote and the surrounding text, and reviewed the interface code.
+This project was built with the help of Claude (Anthropic), used through Claude Code. It was used to search the literature, draft the extraction and structuring of the H-O-C-E statements. A second pass with the same tool compared each plain reading with its quote and the surrounding text, and reviewed the interface code.
 
 No quoted text is generated. Every quote is located in its open-access source by `pipeline/anchor_quotes.py`, which runs in CI, and every number in a result statement must appear in its evidence. The OCR text of the scanned paper comes from the recognizer built into Windows (Windows.Media.Ocr), not from a language model. Interpretations and coding decisions remain the author's responsibility.
 

@@ -44,7 +44,7 @@
   }
 </script>
 
-<div inert={sourceOpen}>
+<div class="app" inert={sourceOpen}>
   <a class="skip" href="#main" onclick={skip}>Skip to content</a>
   <SiteHeader />
 
@@ -73,8 +73,15 @@
 <Tour />
 
 <style>
+  /* On a page shorter than the window, the footer stays at the bottom of the window. */
+  .app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
   main {
-    min-height: 70vh;
+    flex: 1 0 auto;
     outline: none;
     padding-bottom: 40px;
   }
