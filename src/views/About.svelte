@@ -95,9 +95,11 @@
     <div class="card box">
       <h3>AI-assisted tools</h3>
       <p class="small">
-        Claude (Anthropic), used through Claude Code, helped search the literature, extract and structure the H-O-C-E
-        statements, write the code, and compare each plain reading with its quote. No quote is generated. Every one is located verbatim in its source by the
-        provenance check, which runs on every build. Interpretations and coding remain the author’s responsibility.
+        This project was built with the help of Claude (Anthropic), used through Claude Code. It was used to search the
+        literature, draft the extraction and structuring of the H-O-C-E statements. A second pass with the same tool
+        compared each plain reading with its quote and the surrounding text, and reviewed the interface code. No quote
+        is generated. Every one is located verbatim in its source by the provenance check, which runs on every build.
+        Interpretations and coding remain the author’s responsibility.
       </p>
     </div>
 
